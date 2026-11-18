@@ -1,0 +1,9 @@
+extends: base.yaml
+
+verifier:
+  nli_model: cross-encoder/nli-deberta-v3-base
+  revision: 6c749ce3425cd33b46d187e45b92bbf96ee12ec7   # pinned 2026-10-26
+  entailment_threshold: 0.5          # owner decision 2026-11-03: keep until GPU pipeline_validate (D-022)
+  contradiction_threshold: 0.5
+  self_consistency_samples: 3        # FR-5
+  on_failure: abstain                # never emit an unverified sentence

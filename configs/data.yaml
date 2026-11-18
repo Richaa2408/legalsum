@@ -1,0 +1,22 @@
+extends: base.yaml
+
+preprocessing:
+  # Normalisation must keep a char-level map back to the original contract text.
+  normalise_unicode: NFKC
+  collapse_whitespace: true
+  strip_page_artifacts: false        # off until EDA shows it is safe for offsets
+  window:
+    unit: chars                      # windows are cut on normalised-text characters;
+    size: 4000                       # token-level limits are applied by each model's tokenizer
+    stride: 3000                     # overlap = size - stride
+  near_duplicate:
+    method: minhash
+    num_perm: 128
+    shingle_words: 5                 # word 5-grams; char 5-grams over legal English are
+                                     # near-uniformly similar and do not separate templates
+    candidate_threshold: 0.50        # pairs at or above this are reported
+    jaccard_threshold: 0.80          # pairs at or above this count as leakage / one cluster
+
+eda:
+  head_k: 10                         # head-10 is chosen from measured train frequencies, not assumed
+  min_instances_for_gating: 20

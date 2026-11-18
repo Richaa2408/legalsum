@@ -1,0 +1,42 @@
+category,head10,aupr,prec_at_80_recall,prec_at_90_recall,max_recall,n_gold,span_threshold,span_precision,span_recall,span_f1
+Parties,True,0.3547008547008547,0.0,0.0,0.5555555555555556,9,0.03999999999999915,0.025,0.1111111111111111,0.04081632653061225
+Agreement Date,True,0.0,0.0,0.0,0.0,2,0.03999999999999915,0.0,0.0,0.0
+Anti-Assignment,True,0.0,0.0,0.0,0.0,2,0.03999999999999915,0.0,0.0,0.0
+Audit Rights,True,0.0,0.0,0.0,0.0,2,0.03999999999999915,0.0,0.0,0.0
+Cap On Liability,True,0.0,0.0,0.0,0.0,3,0.03999999999999915,0.0,0.0,0.0
+Document Name,True,0.0,0.0,0.0,0.0,2,0.03999999999999915,0.0,0.0,0.0
+Effective Date,True,0.0,0.0,0.0,0.0,2,0.03999999999999915,0.0,0.0,0.0
+Expiration Date,True,0.0,0.0,0.0,0.0,2,0.03999999999999915,0.0,0.0,0.0
+Governing Law,True,0.0,0.0,0.0,0.0,2,0.03999999999999915,0.0,0.0,0.0
+License Grant,True,0.0,0.0,0.0,0.0,4,0.03999999999999915,0.0,0.0,0.0
+Affiliate License-Licensee,False,0.0,0.0,0.0,0.0,0,0.03999999999999915,0.0,0.0,0.0
+Affiliate License-Licensor,False,0.0,0.0,0.0,0.0,0,0.03999999999999915,0.0,0.0,0.0
+Change Of Control,False,0.0,0.0,0.0,0.0,0,0.03999999999999915,0.0,0.0,0.0
+Competitive Restriction Exception,False,0.0,0.0,0.0,0.0,0,0.03999999999999915,0.0,0.0,0.0
+Covenant Not To Sue,False,0.0,0.0,0.0,0.0,2,0.03999999999999915,0.0,0.0,0.0
+Exclusivity,False,0.0,0.0,0.0,0.0,4,0.03999999999999915,0.0,0.0,0.0
+Insurance,False,0.0,0.0,0.0,0.0,0,0.03999999999999915,0.0,0.0,0.0
+Ip Ownership Assignment,False,0.0,0.0,0.0,0.0,0,0.03999999999999915,0.0,0.0,0.0
+Irrevocable Or Perpetual License,False,0.0,0.0,0.0,0.0,0,0.03999999999999915,0.0,0.0,0.0
+Joint Ip Ownership,False,0.0,0.0,0.0,0.0,0,0.03999999999999915,0.0,0.0,0.0
+Liquidated Damages,False,0.0,0.0,0.0,0.0,0,0.03999999999999915,0.0,0.0,0.0
+Minimum Commitment,False,0.0,0.0,0.0,0.0,0,0.03999999999999915,0.0,0.0,0.0
+Most Favored Nation,False,0.0,0.0,0.0,0.0,0,0.03999999999999915,0.0,0.0,0.0
+No-Solicit Of Customers,False,0.0,0.0,0.0,0.0,0,0.03999999999999915,0.0,0.0,0.0
+No-Solicit Of Employees,False,0.0,0.0,0.0,0.0,0,0.03999999999999915,0.0,0.0,0.0
+Non-Compete,False,0.0,0.0,0.0,0.0,0,0.03999999999999915,0.0,0.0,0.0
+Non-Disparagement,False,0.0,0.0,0.0,0.0,2,0.03999999999999915,0.0,0.0,0.0
+Non-Transferable License,False,0.0,0.0,0.0,0.0,3,0.03999999999999915,0.0,0.0,0.0
+Notice Period To Terminate Renewal,False,0.0,0.0,0.0,0.0,0,0.03999999999999915,0.0,0.0,0.0
+Post-Termination Services,False,0.0,0.0,0.0,0.0,0,0.03999999999999915,0.0,0.0,0.0
+Price Restrictions,False,0.0,0.0,0.0,0.0,0,0.03999999999999915,0.0,0.0,0.0
+Renewal Term,False,0.0,0.0,0.0,0.0,0,0.03999999999999915,0.0,0.0,0.0
+Revenue/Profit Sharing,False,0.0,0.0,0.0,0.0,0,0.03999999999999915,0.0,0.0,0.0
+Rofr/Rofo/Rofn,False,0.0,0.0,0.0,0.0,0,0.03999999999999915,0.0,0.0,0.0
+Source Code Escrow,False,0.0,0.0,0.0,0.0,0,0.03999999999999915,0.0,0.0,0.0
+Termination For Convenience,False,0.0,0.0,0.0,0.0,3,0.03999999999999915,0.0,0.0,0.0
+Third Party Beneficiary,False,0.0,0.0,0.0,0.0,0,0.03999999999999915,0.0,0.0,0.0
+Uncapped Liability,False,0.0,0.0,0.0,0.0,2,0.03999999999999915,0.0,0.0,0.0
+Unlimited/All-You-Can-Eat-License,False,0.0,0.0,0.0,0.0,0,0.03999999999999915,0.0,0.0,0.0
+Volume Restriction,False,0.0,0.0,0.0,0.0,0,0.03999999999999915,0.0,0.0,0.0
+Warranty Duration,False,0.0,0.0,0.0,0.0,1,0.03999999999999915,0.0,0.0,0.0

@@ -1,0 +1,73 @@
+{
+  "imported_from_host": "unknown",
+  "lineage": {
+    "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+    "config_sha256": "ab6130d834322284ec2607e124f90dd8d2e0db7e736430460226292c06eb039d",
+    "git_commit": "21120c0b971c3f9b5bca3be9f531008cdf096ea0",
+    "git_dirty": true,
+    "head10_sha256": "c0a15a2deb5aba10f4f9af868959c760658268169441c4ada930f42606ef9e70",
+    "split_manifest_sha256": "e03627f796ebbf7e034ab8d291fb0a051808295ba02c0cf2c0a1be736b47fb36"
+  },
+  "mlflow_run_id": "9f138e5940a943c29f3f0eeff6797abc",
+  "mlflow_run_id_remote": "3ae258b77864488b8d9c4c327f824c41",
+  "model": {
+    "device": "cuda",
+    "doc_stride": 256,
+    "max_query_tokens": 64,
+    "max_seq_length": 512,
+    "model": "/kaggle/working/legalsum/checkpoints/cuad_official/roberta-base",
+    "n_best": 20,
+    "revision": null,
+    "trained": null
+  },
+  "notes": "Official CUAD checkpoint (trained on all 408 official-train contracts); test split only; span-F1 at the pre-declared threshold 0.5 (not tuned).",
+  "span_threshold": {
+    "source": "fixed",
+    "value": 0.5
+  },
+  "splits": {
+    "test": {
+      "all41": {
+        "aupr": 0.37782238230197107,
+        "aupr_ci95": [
+          0.35202471151586145,
+          0.40642728002219675
+        ],
+        "max_recall": 0.9016269390843739,
+        "n_gold": 2643,
+        "prec_at_80_recall": 0.2714196372732958,
+        "prec_at_80_recall_ci95": [
+          0.22025689041079904,
+          0.32595007013893645
+        ],
+        "prec_at_90_recall": 0.0,
+        "span_f1": 0.2849825378346915,
+        "span_precision": 0.3704600484261501,
+        "span_recall": 0.23155505107832008,
+        "span_threshold": 0.5
+      },
+      "contract_ids_sha256": "bf0a899f127525b13269833ddfd3ffa0fc97d9eb9162ded72874c7b0faa75f00",
+      "head10": {
+        "aupr": 0.6757200997690918,
+        "aupr_ci95": [
+          0.6435634499528448,
+          0.7094336466304005
+        ],
+        "max_recall": 0.9422818791946309,
+        "n_gold": 1490,
+        "prec_at_80_recall": 0.632172131147541,
+        "prec_at_80_recall_ci95": [
+          0.5988872099403799,
+          0.6679640067903987
+        ],
+        "prec_at_90_recall": 0.30975444920027034,
+        "span_f1": 0.38996138996138996,
+        "span_precision": 0.6941580756013745,
+        "span_recall": 0.27114093959731544,
+        "span_threshold": 0.5
+      },
+      "n_contracts": 102,
+      "seconds_per_contract": 19.51800617711765
+    }
+  }
+}

@@ -1,0 +1,21 @@
+extends: ../eval.yaml
+
+run:
+  name: cuad_official_roberta_base
+  track: baseline
+
+# Official CUAD fine-tuned checkpoint (Hendrycks et al., 2021), Zenodo record 4599830, CC BY 4.0.
+# Trained on ALL 408 official-train contracts, which include this project's validation split:
+# it is therefore evaluated on the official TEST split only, and nothing is tuned for it.
+checkpoint:
+  url: https://zenodo.org/api/records/4599830/files/roberta-base.zip/content
+  md5: 63855b3d798f010164974cafc3ade2fa
+  bytes: 447400000                   # approximate (Zenodo lists 447.4 MB); md5 is the check
+  dir: checkpoints/cuad_official/roberta-base
+
+model:
+  max_seq_length: 512
+  doc_stride: 256                    # CUAD inference setting
+  n_best: 20
+  max_query_tokens: 64               # CUAD max_query_length
+  batch_size: 16

@@ -1,0 +1,33 @@
+{
+  "annotations": 13823,
+  "categories": 41,
+  "contracts": 510,
+  "empty_cell_rate": 0.6794835007173601,
+  "head10": [
+    "Document Name",
+    "Parties",
+    "Agreement Date",
+    "Governing Law",
+    "Expiration Date",
+    "Effective Date",
+    "Anti-Assignment",
+    "Cap On Liability",
+    "License Grant",
+    "Audit Rights"
+  ],
+  "len_max": 299808,
+  "len_median": 31997,
+  "len_p90": 119664,
+  "normaliser_version": "1",
+  "share_contracts_over_4096": 0.7411764705882353,
+  "share_spans_over_4096": 0.4894740649641901,
+  "spans_longer_than_overlap": 323,
+  "spans_not_in_any_window": 35,
+  "split_counts": {
+    "test": 102,
+    "train": 367,
+    "validation": 41
+  },
+  "split_manifest_sha256": "e03627f796ebbf7e034ab8d291fb0a051808295ba02c0cf2c0a1be736b47fb36",
+  "window_overlap": 1000
+}

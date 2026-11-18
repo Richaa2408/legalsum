@@ -1,0 +1,28 @@
+{
+  "test": {
+    "absent_miss_rate": 0.6,
+    "absent_rate": 1.0,
+    "abstain_rate": 0.0,
+    "abstain_share_with_clause": 0.0,
+    "found_precision": 0.0,
+    "found_rate": 0.0,
+    "questions": 20
+  },
+  "thresholds": {
+    "achieved_precision": 0.0,
+    "achieved_recall": 1.0,
+    "t_absent": 0.0,
+    "t_found": 1.0,
+    "target_precision": 0.8,
+    "target_recall": 0.95
+  },
+  "validation": {
+    "absent_miss_rate": 0.95,
+    "absent_rate": 1.0,
+    "abstain_rate": 0.0,
+    "abstain_share_with_clause": 0.0,
+    "found_precision": 0.0,
+    "found_rate": 0.0,
+    "questions": 20
+  }
+}

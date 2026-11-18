@@ -1,0 +1,116 @@
+{
+  "imported_from_host": "unknown",
+  "lineage": {
+    "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+    "config_sha256": "2f73227cc5a897403e5c7eb6cf30216d9013e2aebb7aae392464b45433da0cb0",
+    "git_commit": "e7c36b490cee79f82a065f408aa6e7575686c9d7",
+    "git_dirty": false,
+    "head10_sha256": "c0a15a2deb5aba10f4f9af868959c760658268169441c4ada930f42606ef9e70",
+    "split_manifest_sha256": "e03627f796ebbf7e034ab8d291fb0a051808295ba02c0cf2c0a1be736b47fb36"
+  },
+  "mlflow_run_id": "eca56da400874276840ac3282b94efc2",
+  "mlflow_run_id_remote": "006c0fc925fb42c4bfefd4496a910032",
+  "model": {
+    "device": "cuda",
+    "doc_stride": 256,
+    "max_query_tokens": 64,
+    "max_seq_length": 512,
+    "model": "/kaggle/working/legalsum/checkpoints/encoder_qa_deberta_v3_base_per_answer",
+    "n_best": 20,
+    "revision": null,
+    "trained": "{\"global_step\": 4316, \"train_loss\": 0.6661517222354101}"
+  },
+  "notes": "Trained on 367 train contracts; threshold on validation.",
+  "span_threshold": {
+    "source": "validation",
+    "value": 0.06999999999999917
+  },
+  "splits": {
+    "test": {
+      "all41": {
+        "aupr": 0.46930391791362785,
+        "aupr_ci95": [
+          0.438203269577,
+          0.5042363934358604
+        ],
+        "max_recall": 0.8925463488460084,
+        "n_gold": 2643,
+        "prec_at_80_recall": 0.4706796979120391,
+        "prec_at_80_recall_ci95": [
+          0.4238647359823135,
+          0.4973048636268863
+        ],
+        "prec_at_90_recall": 0.0,
+        "span_f1": 0.4863266814486326,
+        "span_precision": 0.3990781174187288,
+        "span_recall": 0.6223987892546349,
+        "span_threshold": 0.06999999999999917
+      },
+      "contract_ids_sha256": "bf0a899f127525b13269833ddfd3ffa0fc97d9eb9162ded72874c7b0faa75f00",
+      "head10": {
+        "aupr": 0.683522669064517,
+        "aupr_ci95": [
+          0.6530154902515032,
+          0.7169615591323943
+        ],
+        "max_recall": 0.9302013422818792,
+        "n_gold": 1490,
+        "prec_at_80_recall": 0.6689014956162971,
+        "prec_at_80_recall_ci95": [
+          0.6398434524922685,
+          0.7039419329448449
+        ],
+        "prec_at_90_recall": 0.5974313551815766,
+        "span_f1": 0.5708206686930091,
+        "span_precision": 0.5216666666666666,
+        "span_recall": 0.6302013422818792,
+        "span_threshold": 0.06999999999999917
+      },
+      "n_contracts": 102,
+      "seconds_per_contract": 41.805591213137255
+    },
+    "validation": {
+      "all41": {
+        "aupr": 0.46424467038551326,
+        "aupr_ci95": [
+          0.40935765550593634,
+          0.5227405571148013
+        ],
+        "max_recall": 0.8734995383194829,
+        "n_gold": 1083,
+        "prec_at_80_recall": 0.4365079365079365,
+        "prec_at_80_recall_ci95": [
+          0.21488034680672863,
+          0.49832029511283377
+        ],
+        "prec_at_90_recall": 0.0,
+        "span_f1": 0.4984293193717278,
+        "span_precision": 0.4006734006734007,
+        "span_recall": 0.6592797783933518,
+        "span_threshold": 0.06999999999999917
+      },
+      "contract_ids_sha256": "1b237faf25bb8447ebc8768c919a647eabfc5bdbd0246ac1568cca0ee5f93c54",
+      "head10": {
+        "aupr": 0.6715128597084185,
+        "aupr_ci95": [
+          0.5990189436684787,
+          0.7402441447727289
+        ],
+        "max_recall": 0.9252669039145908,
+        "n_gold": 562,
+        "prec_at_80_recall": 0.6528925619834711,
+        "prec_at_80_recall_ci95": [
+          0.58029778147925,
+          0.7203061571537891
+        ],
+        "prec_at_90_recall": 0.37128353879622916,
+        "span_f1": 0.5939849624060151,
+        "span_precision": 0.5143229166666666,
+        "span_recall": 0.702846975088968,
+        "span_threshold": 0.06999999999999917
+      },
+      "n_contracts": 41,
+      "seconds_per_contract": 41.35663655446341
+    }
+  }
+}

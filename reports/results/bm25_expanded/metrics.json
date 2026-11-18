@@ -1,0 +1,112 @@
+{
+  "lineage": {
+    "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+    "config_sha256": "94c19ab777aeac5e435a1ff5308bd478dcc086789f01c2444b67730ce63a0736",
+    "git_commit": "b82ecc97c58da3f66ae7f995ff7057b0b21e9494",
+    "git_dirty": false,
+    "head10_sha256": "c0a15a2deb5aba10f4f9af868959c760658268169441c4ada930f42606ef9e70",
+    "split_manifest_sha256": "e03627f796ebbf7e034ab8d291fb0a051808295ba02c0cf2c0a1be736b47fb36"
+  },
+  "mlflow_run_id": "f831a78a7bf54e5196d8344906b675f1",
+  "model": {
+    "b": 0.75,
+    "expansion_terms": 30,
+    "k1": 1.5,
+    "query": "expanded",
+    "top_k": 20,
+    "vocab": 27695
+  },
+  "notes": "IDF/expansion fitted on train; calibration and span threshold on validation.",
+  "span_threshold": {
+    "source": "validation",
+    "value": 0.13999999999999924
+  },
+  "splits": {
+    "test": {
+      "all41": {
+        "aupr": 0.23137764597041563,
+        "aupr_ci95": [
+          0.2069575136221241,
+          0.26005466080827727
+        ],
+        "max_recall": 0.5474839197881196,
+        "n_gold": 2643,
+        "prec_at_80_recall": 0.0,
+        "prec_at_80_recall_ci95": [
+          0.0,
+          0.0
+        ],
+        "prec_at_90_recall": 0.0,
+        "span_f1": 0.24826492167360698,
+        "span_precision": 0.2608333333333333,
+        "span_recall": 0.23685206205069997,
+        "span_threshold": 0.13999999999999924
+      },
+      "contract_ids_sha256": "bf0a899f127525b13269833ddfd3ffa0fc97d9eb9162ded72874c7b0faa75f00",
+      "head10": {
+        "aupr": 0.2827463262848938,
+        "aupr_ci95": [
+          0.25340233298905446,
+          0.31395432991767613
+        ],
+        "max_recall": 0.4812080536912752,
+        "n_gold": 1490,
+        "prec_at_80_recall": 0.0,
+        "prec_at_80_recall_ci95": [
+          0.0,
+          0.0
+        ],
+        "prec_at_90_recall": 0.0,
+        "span_f1": 0.23908663532572197,
+        "span_precision": 0.239247311827957,
+        "span_recall": 0.2389261744966443,
+        "span_threshold": 0.13999999999999924
+      },
+      "n_contracts": 102,
+      "seconds_per_contract": 0.16678189314609648
+    },
+    "validation": {
+      "all41": {
+        "aupr": 0.2751959674421931,
+        "aupr_ci95": [
+          0.23109715649060777,
+          0.32136438710882914
+        ],
+        "max_recall": 0.5844875346260388,
+        "n_gold": 1083,
+        "prec_at_80_recall": 0.0,
+        "prec_at_80_recall_ci95": [
+          0.0,
+          0.0
+        ],
+        "prec_at_90_recall": 0.0,
+        "span_f1": 0.2908235294117647,
+        "span_precision": 0.2965451055662188,
+        "span_recall": 0.2853185595567867,
+        "span_threshold": 0.13999999999999924
+      },
+      "contract_ids_sha256": "1b237faf25bb8447ebc8768c919a647eabfc5bdbd0246ac1568cca0ee5f93c54",
+      "head10": {
+        "aupr": 0.29815806584366006,
+        "aupr_ci95": [
+          0.24355698441488324,
+          0.35086791482838403
+        ],
+        "max_recall": 0.5177935943060499,
+        "n_gold": 562,
+        "prec_at_80_recall": 0.0,
+        "prec_at_80_recall_ci95": [
+          0.0,
+          0.0
+        ],
+        "prec_at_90_recall": 0.0,
+        "span_f1": 0.2550335570469799,
+        "span_precision": 0.24126984126984127,
+        "span_recall": 0.2704626334519573,
+        "span_threshold": 0.13999999999999924
+      },
+      "n_contracts": 41,
+      "seconds_per_contract": 0.16811977072459897
+    }
+  }
+}

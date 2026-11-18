@@ -1,0 +1,42 @@
+rank,category,train_contracts,train_contract_rate,train_annotations,test_contracts,test_annotations,median_span_chars,p90_span_chars,median_rel_position,share_beyond_4096_tokens
+1,Document Name,408,1.0,419,102,102,25,46,0.003,0.061
+2,Parties,407,0.9975,2011,102,543,17,44,0.011,0.051
+3,Agreement Date,377,0.924,383,93,93,16,26,0.007,0.053
+4,Governing Law,354,0.8676,374,83,90,173,330,0.835,0.739
+5,Expiration Date,335,0.8211,384,78,83,192,400,0.404,0.426
+6,Effective Date,320,0.7843,363,70,84,20,171,0.011,0.123
+7,Anti-Assignment,302,0.7402,517,72,137,216,580,0.787,0.786
+8,Cap On Liability,231,0.5662,554,44,118,303,695,0.65,0.805
+9,License Grant,205,0.5025,642,50,135,350,745,0.292,0.517
+10,Audit Rights,176,0.4314,538,38,105,247,548,0.474,0.788
+11,Termination For Convenience,154,0.3775,205,29,41,161,397,0.598,0.598
+12,Post-Termination Services,153,0.375,368,29,82,357,852,0.641,0.822
+13,Renewal Term,150,0.3676,179,26,31,259,458,0.393,0.433
+14,Exclusivity,147,0.3603,332,33,78,295,665,0.208,0.366
+15,Insurance,134,0.3284,443,32,117,243,604,0.572,0.816
+16,Minimum Commitment,133,0.326,336,32,88,267,629,0.361,0.611
+17,Revenue/Profit Sharing,131,0.3211,331,35,87,266,611,0.406,0.579
+18,Non-Transferable License,116,0.2843,255,22,43,345,714,0.29,0.52
+19,Ip Ownership Assignment,101,0.2475,257,23,61,333,799,0.459,0.648
+20,Uncapped Liability,98,0.2402,151,13,16,403,746,0.693,0.91
+21,Non-Compete,96,0.2353,200,23,59,307,679,0.413,0.606
+22,Change Of Control,95,0.2328,191,26,62,301,766,0.645,0.858
+23,Notice Period To Terminate Renewal,95,0.2328,104,16,18,289,434,0.466,0.467
+24,Covenant Not To Sue,76,0.1863,129,24,44,318,694,0.478,0.757
+25,Rofr/Rofo/Rofn,68,0.1667,299,17,68,325,707,0.433,0.711
+26,Warranty Duration,65,0.1593,157,10,19,253,509,0.502,0.682
+27,Volume Restriction,65,0.1593,136,17,35,224,500,0.298,0.444
+28,Competitive Restriction Exception,60,0.1471,98,16,27,353,868,0.22,0.528
+29,Irrevocable Or Perpetual License,57,0.1397,142,13,23,484,1001,0.385,0.703
+30,No-Solicit Of Employees,49,0.1201,73,10,18,343,650,0.646,0.725
+31,Liquidated Damages,47,0.1152,98,14,23,289,633,0.527,0.719
+32,Affiliate License-Licensee,47,0.1152,88,12,27,484,889,0.323,0.748
+33,Joint Ip Ownership,39,0.0956,101,7,14,294,607,0.506,0.852
+34,Non-Disparagement,31,0.076,53,7,12,224,1320,0.498,0.6
+35,No-Solicit Of Customers,27,0.0662,43,7,15,238,549,0.499,0.534
+36,Third Party Beneficiary,26,0.0637,28,6,11,205,371,0.76,0.769
+37,Most Favored Nation,25,0.0613,35,3,3,374,842,0.283,0.5
+38,Affiliate License-Licensor,17,0.0417,49,6,20,485,1070,0.324,0.623
+39,Price Restrictions,15,0.0368,27,0,0,282,714,0.347,0.63
+40,Unlimited/All-You-Can-Eat-License,14,0.0343,26,3,6,319,677,0.235,0.312
+41,Source Code Escrow,12,0.0294,61,1,5,240,810,0.625,0.924

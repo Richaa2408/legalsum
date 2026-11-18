@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+/build/
+/dist/
+gpu_results_*.zip
+.venv*/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.hypothesis/
+.coverage
+htmlcov/
+
+# Data: raw and processed contract text is never committed (licence attribution is
+# kept in docs/data_card.md; integrity is kept via hashes in data/manifests/).
+data/raw/*
+data/processed/*
+data/derived/*
+!data/**/.gitkeep
+
+# Models, checkpoints, experiment tracking
+/checkpoints/
+/models/
+/outputs/
+/mlruns/
+/mlartifacts/
+*.safetensors
+*.bin
+*.pt
+*.gguf
+
+# Secrets / local config
+.env
+*.local.yaml
+configs/local/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

@@ -1,0 +1,18 @@
+extends: data.yaml
+
+evaluation:
+  partitions: [official_test, adversarial]
+  # CUAD protocol: a predicted span matches if Jaccard(token sets) >= 0.5 with a gold span.
+  match_jaccard_threshold: 0.5
+  recall_operating_points: [0.8, 0.9]
+  bootstrap_resamples: 1000
+  report_head_k: 10
+  metrics:
+    - aupr
+    - precision_at_recall
+    - span_precision
+    - span_recall
+    - span_f1
+    - citation_coverage
+    - unsupported_claim_rate
+    - abstention_rate

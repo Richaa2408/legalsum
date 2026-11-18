@@ -1,0 +1,69 @@
+extends: ../eval.yaml
+
+run:
+  name: track_a_qlora
+  track: A
+
+model:
+  name_or_path: mistralai/Mistral-7B-Instruct-v0.3   # Apache-2.0 weights, self-hostable
+  revision: c170c708c41dac9275d15a8fff4eca08d52bab71   # pinned 2026-10-26
+  quantization:
+    load_in_4bit: true                # QLoRA; ignored on CPU (bitsandbytes needs CUDA)
+    bnb_4bit_quant_type: nf4
+    bnb_4bit_compute_dtype: float16
+    bnb_4bit_use_double_quant: true
+
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+
+retrieval:
+  bm25_config: configs/baselines/bm25.yaml   # BM25-expanded ranks windows per category
+  windows_per_category: 5            # chosen on validation window recall (D-018)
+  always_first_window: true          # metadata clauses sit at the start of contracts
+
+data:
+  categories: all                    # "all" or "head10"
+  negative_ratio: 1.0                # negatives per positive (half hard, half random)
+  max_examples: 8000                 # cap for a single-T4 budget; null = no cap
+
+training:
+  epochs: 1
+  learning_rate: 2.0e-4
+  warmup_ratio: 0.03
+  max_seq_length: 2048
+  per_device_batch_size: 1
+  grad_accumulation: 16
+  checkpoint_every_steps: 100
+
+inference:
+  max_new_tokens: 384
+
+decision:                            # found / absent / abstain thresholds, fitted on validation
+  target_precision: 0.80
+  target_recall: 0.95
+
+smoke:                               # CPU path check only; numbers are meaningless
+  name_or_path: trl-internal-testing/tiny-Qwen2ForCausalLM-2.5
+  revision: null
+  train_contracts: 3
+  eval_contracts: 2
+  categories: head10
+  max_examples: 16
+  max_steps: 3
+  grad_accumulation: 1               # keep CPU smoke cheap
+  max_seq_length: 1536
+  max_new_tokens: 48
+  windows_per_category: 1
+
+dev_sanity:                          # real small instruct model, zero-shot, qualitative only
+  name_or_path: Qwen/Qwen2.5-0.5B-Instruct
+  revision: 7ae557604adf67be50417f59c2c2f167def9a775
+  categories: [Governing Law, Expiration Date, Anti-Assignment]
+  contracts: 1
+  max_new_tokens: 256
+  windows_per_category: 2
+
+output_schema: span_and_summary_json   # fixed schema; see FR-6 and legalsum.models.schema

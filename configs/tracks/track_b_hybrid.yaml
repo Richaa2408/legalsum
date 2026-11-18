@@ -1,0 +1,38 @@
+extends: ../eval.yaml
+
+run:
+  name: track_b_hybrid
+  track: B
+
+locator:
+  # Our DeBERTa-v3-base encoder trained on the 367 train contracts only (D-025), so decision
+  # thresholds fitted on validation are not fitted on its training data (unlike CUAD's released
+  # RoBERTa-base, D-017). "source: official" switches back to that checkpoint.
+  source: trained
+  checkpoint: checkpoints/encoder_qa_deberta_v3_base_per_answer
+  model_sha256: 073d5c56bc82bdca1c204cf97687710d7990e5c77af8428b5983c705b50fb6c5   # Kaggle e7c36b4
+  max_seq_length: 512
+  doc_stride: 256
+  n_best: 20
+  max_query_tokens: 64
+  batch_size: 16
+
+summariser:                          # Phase 5: decoder sees retrieved evidence spans only
+  name_or_path: mistralai/Mistral-7B-Instruct-v0.3
+  revision: c170c708c41dac9275d15a8fff4eca08d52bab71
+  max_new_tokens: 200
+  temperature: 0.0
+  evidence_only: true
+  quantization:                      # fp16 7B (14.5 GB) does not fit one 15 GB T4 with the rest
+    load_in_4bit: true
+    bnb_4bit_quant_type: nf4
+    bnb_4bit_compute_dtype: float16
+    bnb_4bit_use_double_quant: true
+
+decision:
+  target_precision: 0.80
+  target_recall: 0.95
+
+smoke:
+  contracts: 1
+  categories: [Governing Law, Expiration Date, Anti-Assignment]

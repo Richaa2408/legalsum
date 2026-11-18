@@ -1,0 +1,35 @@
+{
+  "below_min_test_contracts": [],
+  "boundary": {
+    "rank_k_plus_1": "Termination For Convenience",
+    "rank_k_plus_1_train_contracts": 154,
+    "rank_k_train_contracts": 176
+  },
+  "categories": [
+    "Document Name",
+    "Parties",
+    "Agreement Date",
+    "Governing Law",
+    "Expiration Date",
+    "Effective Date",
+    "Anti-Assignment",
+    "Cap On Liability",
+    "License Grant",
+    "Audit Rights"
+  ],
+  "k": 10,
+  "min_test_contracts_for_gating": 20,
+  "selection": "top-k categories by number of official-train contracts with >= 1 span; ties by train span count then name. Test counts not used.",
+  "train_contracts": [
+    408,
+    407,
+    377,
+    354,
+    335,
+    320,
+    302,
+    231,
+    205,
+    176
+  ]
+}

@@ -1,0 +1,13 @@
+extends: ../eval.yaml
+
+run:
+  name: bm25
+  track: baseline
+
+bm25:
+  unit: sentence                     # line/sentence segments of normalised text
+  k1: 1.5
+  b: 0.75
+  top_k: 20                          # candidates per contract x category (CUAD used n_best 20)
+  expansion_terms: 30
+  variants: [question, expanded]     # zero-shot query vs train-derived query expansion

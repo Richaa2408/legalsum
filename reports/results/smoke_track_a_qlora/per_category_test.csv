@@ -1,0 +1,11 @@
+category,head10,aupr,prec_at_80_recall,prec_at_90_recall,max_recall,n_gold,span_threshold,span_precision,span_recall,span_f1
+Agreement Date,True,0.0,0.0,0.0,0.0,1,0.99,0.0,0.0,0.0
+Anti-Assignment,True,0.0,0.0,0.0,0.0,1,0.99,0.0,0.0,0.0
+Audit Rights,True,0.0,0.0,0.0,0.0,2,0.99,0.0,0.0,0.0
+Cap On Liability,True,0.0,0.0,0.0,0.0,1,0.99,0.0,0.0,0.0
+Document Name,True,0.0,0.0,0.0,0.0,2,0.99,0.0,0.0,0.0
+Effective Date,True,0.0,0.0,0.0,0.0,1,0.99,0.0,0.0,0.0
+Expiration Date,True,0.0,0.0,0.0,0.0,1,0.99,0.0,0.0,0.0
+Governing Law,True,0.0,0.0,0.0,0.0,2,0.99,0.0,0.0,0.0
+License Grant,True,0.0,0.0,0.0,0.0,0,0.99,0.0,0.0,0.0
+Parties,True,0.0,0.0,0.0,0.0,15,0.99,0.0,0.0,0.0

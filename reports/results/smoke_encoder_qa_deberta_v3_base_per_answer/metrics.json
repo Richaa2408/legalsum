@@ -1,0 +1,82 @@
+{
+  "lineage": {
+    "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+    "config_sha256": "dee9a2fb2b54a535b15cb8a462f874eb701bbaf56c4a7a310df529bd3e1308d5",
+    "git_commit": "c198e5fc154dae81ebbe25440a561eaa57931bbc",
+    "git_dirty": true,
+    "head10_sha256": "c0a15a2deb5aba10f4f9af868959c760658268169441c4ada930f42606ef9e70",
+    "split_manifest_sha256": "e03627f796ebbf7e034ab8d291fb0a051808295ba02c0cf2c0a1be736b47fb36"
+  },
+  "mlflow_run_id": "c48fd208988b4a9ba070c9f4f35eb3a9",
+  "model": {
+    "device": "cpu",
+    "doc_stride": 128,
+    "max_query_tokens": 64,
+    "max_seq_length": 256,
+    "model": "C:\\work\\legalsum\\checkpoints\\smoke_encoder_qa_deberta_v3_base_per_answer",
+    "n_best": 20,
+    "revision": null,
+    "trained": "{\"global_step\": 5, \"train_loss\": 5.624031448364258}"
+  },
+  "notes": "SMOKE TEST - tiny random model, numbers are meaningless. Trained on 3 train contracts; threshold on validation.",
+  "span_threshold": {
+    "source": "validation",
+    "value": 0.03999999999999915
+  },
+  "splits": {
+    "test": {
+      "all41": {
+        "aupr": 0.0014094310074821645,
+        "max_recall": 0.2571428571428571,
+        "n_gold": 35,
+        "prec_at_80_recall": 0.0,
+        "prec_at_90_recall": 0.0,
+        "span_f1": 0.0023880597014925373,
+        "span_precision": 0.0012195121951219512,
+        "span_recall": 0.05714285714285714,
+        "span_threshold": 0.03999999999999915
+      },
+      "contract_ids_sha256": "84ed573b4f839e13d1e1d83fc15edf4859a3cb49396569935ee559e541b2f99e",
+      "head10": {
+        "aupr": 0.00774971297359357,
+        "max_recall": 0.34615384615384615,
+        "n_gold": 26,
+        "prec_at_80_recall": 0.0,
+        "prec_at_90_recall": 0.0,
+        "span_f1": 0.009389671361502348,
+        "span_precision": 0.005,
+        "span_recall": 0.07692307692307693,
+        "span_threshold": 0.03999999999999915
+      },
+      "n_contracts": 2,
+      "seconds_per_contract": 149.19652120000683
+    },
+    "validation": {
+      "all41": {
+        "aupr": 0.0008811423169632416,
+        "max_recall": 0.10638297872340426,
+        "n_gold": 47,
+        "prec_at_80_recall": 0.0,
+        "prec_at_90_recall": 0.0,
+        "span_f1": 0.0011855364552459987,
+        "span_precision": 0.0006097560975609756,
+        "span_recall": 0.02127659574468085,
+        "span_threshold": 0.03999999999999915
+      },
+      "contract_ids_sha256": "844b380b49967420cb453a0981e22e65857498ee8a81a4857d14b16586fdc2ba",
+      "head10": {
+        "aupr": 0.006492384989794316,
+        "max_recall": 0.16666666666666666,
+        "n_gold": 30,
+        "prec_at_80_recall": 0.0,
+        "prec_at_90_recall": 0.0,
+        "span_f1": 0.004651162790697674,
+        "span_precision": 0.0025,
+        "span_recall": 0.03333333333333333,
+        "span_threshold": 0.03999999999999915
+      },
+      "n_contracts": 2,
+      "seconds_per_contract": 95.75576980001642
+    }
+  }
+}

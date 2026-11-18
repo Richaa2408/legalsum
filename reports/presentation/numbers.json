@@ -1,0 +1,822 @@
+{
+  "calibration": {
+    "deberta_val_raw": {
+      "brier": 0.18548368880344349,
+      "brier_base_rate": 0.21653777513384884,
+      "ece": 0.18705247567115058,
+      "n": 1681,
+      "positive_rate": 0.3170731707317073,
+      "bins": [
+        {
+          "bin": 0,
+          "mean_pred": 0.004100763442271594,
+          "observed": 0.03948772678762007,
+          "n": 937
+        },
+        {
+          "bin": 1,
+          "mean_pred": 0.14566867141206483,
+          "observed": 0.7976190476190477,
+          "n": 84
+        },
+        {
+          "bin": 2,
+          "mean_pred": 0.25056957736443186,
+          "observed": 0.819672131147541,
+          "n": 61
+        },
+        {
+          "bin": 3,
+          "mean_pred": 0.35328371448321405,
+          "observed": 0.7534246575342466,
+          "n": 73
+        },
+        {
+          "bin": 4,
+          "mean_pred": 0.44478154749092724,
+          "observed": 0.6833333333333333,
+          "n": 60
+        },
+        {
+          "bin": 5,
+          "mean_pred": 0.5427450253212257,
+          "observed": 0.7666666666666667,
+          "n": 60
+        },
+        {
+          "bin": 6,
+          "mean_pred": 0.6499768734313978,
+          "observed": 0.5,
+          "n": 32
+        },
+        {
+          "bin": 7,
+          "mean_pred": 0.7482947624965405,
+          "observed": 0.6341463414634146,
+          "n": 41
+        },
+        {
+          "bin": 8,
+          "mean_pred": 0.8567167187659689,
+          "observed": 0.41509433962264153,
+          "n": 53
+        },
+        {
+          "bin": 9,
+          "mean_pred": 0.9819804063775034,
+          "observed": 0.6178571428571429,
+          "n": 280
+        }
+      ]
+    },
+    "deberta_test_raw": {
+      "brier": 0.17914221366710922,
+      "brier_base_rate": 0.20897970647357753,
+      "ece": 0.1705997908477089,
+      "n": 4182,
+      "positive_rate": 0.29746532759445243,
+      "bins": [
+        {
+          "bin": 0,
+          "mean_pred": 0.004080978605968347,
+          "observed": 0.04409317803660566,
+          "n": 2404
+        },
+        {
+          "bin": 1,
+          "mean_pred": 0.14826955530890423,
+          "observed": 0.7789473684210526,
+          "n": 190
+        },
+        {
+          "bin": 2,
+          "mean_pred": 0.24566617735013274,
+          "observed": 0.7307692307692307,
+          "n": 130
+        },
+        {
+          "bin": 3,
+          "mean_pred": 0.3517394699052953,
+          "observed": 0.7093023255813954,
+          "n": 172
+        },
+        {
+          "bin": 4,
+          "mean_pred": 0.4495979706932722,
+          "observed": 0.6721311475409836,
+          "n": 122
+        },
+        {
+          "bin": 5,
+          "mean_pred": 0.5457891426042697,
+          "observed": 0.6119402985074627,
+          "n": 134
+        },
+        {
+          "bin": 6,
+          "mean_pred": 0.6509448034571145,
+          "observed": 0.6265060240963856,
+          "n": 83
+        },
+        {
+          "bin": 7,
+          "mean_pred": 0.7545217914845785,
+          "observed": 0.5357142857142857,
+          "n": 84
+        },
+        {
+          "bin": 8,
+          "mean_pred": 0.8543630381422062,
+          "observed": 0.5492957746478874,
+          "n": 142
+        },
+        {
+          "bin": 9,
+          "mean_pred": 0.9807557589840489,
+          "observed": 0.6019417475728155,
+          "n": 721
+        }
+      ]
+    },
+    "deberta_test_isotonic_fit_on_val": {
+      "brier": 0.10739274478270973,
+      "brier_base_rate": 0.20897970647357753,
+      "ece": 0.013168346720978153,
+      "n": 4182,
+      "positive_rate": 0.29746532759445243,
+      "bins": [
+        {
+          "bin": 0,
+          "mean_pred": 0.01023771144392582,
+          "observed": 0.008691873098652759,
+          "n": 2301
+        },
+        {
+          "bin": 2,
+          "mean_pred": 0.23655036819224112,
+          "observed": 0.5,
+          "n": 4
+        },
+        {
+          "bin": 3,
+          "mean_pred": 0.38757511573389664,
+          "observed": 0.0,
+          "n": 1
+        },
+        {
+          "bin": 4,
+          "mean_pred": 0.456050804685644,
+          "observed": 1.0,
+          "n": 3
+        },
+        {
+          "bin": 5,
+          "mean_pred": 0.5384615384615384,
+          "observed": 0.7931034482758621,
+          "n": 29
+        },
+        {
+          "bin": 6,
+          "mean_pred": 0.660142735681291,
+          "observed": 0.6411314083677078,
+          "n": 1697
+        },
+        {
+          "bin": 7,
+          "mean_pred": 0.7192635016364133,
+          "observed": 0.6857142857142857,
+          "n": 70
+        },
+        {
+          "bin": 8,
+          "mean_pred": 0.835751038596397,
+          "observed": 0.8260869565217391,
+          "n": 46
+        },
+        {
+          "bin": 9,
+          "mean_pred": 0.9032258064516127,
+          "observed": 0.7096774193548387,
+          "n": 31
+        }
+      ]
+    },
+    "roberta_test_raw": {
+      "brier": 0.2260148926216965,
+      "brier_base_rate": 0.20897970647357753,
+      "ece": 0.20147077473351957,
+      "n": 4182,
+      "positive_rate": 0.29746532759445243,
+      "bins": [
+        {
+          "bin": 0,
+          "mean_pred": 0.006035525052845929,
+          "observed": 0.023197492163009405,
+          "n": 1595
+        },
+        {
+          "bin": 1,
+          "mean_pred": 0.15298014548568134,
+          "observed": 0.6,
+          "n": 195
+        },
+        {
+          "bin": 2,
+          "mean_pred": 0.25143650641010595,
+          "observed": 0.5678391959798995,
+          "n": 199
+        },
+        {
+          "bin": 3,
+          "mean_pred": 0.3487051326652965,
+          "observed": 0.5282258064516129,
+          "n": 248
+        },
+        {
+          "bin": 4,
+          "mean_pred": 0.456307244055176,
+          "observed": 0.3822525597269625,
+          "n": 293
+        },
+        {
+          "bin": 5,
+          "mean_pred": 0.5490662932623022,
+          "observed": 0.36013986013986016,
+          "n": 286
+        },
+        {
+          "bin": 6,
+          "mean_pred": 0.647838994027762,
+          "observed": 0.32421875,
+          "n": 256
+        },
+        {
+          "bin": 7,
+          "mean_pred": 0.7505127286725317,
+          "observed": 0.32323232323232326,
+          "n": 198
+        },
+        {
+          "bin": 8,
+          "mean_pred": 0.8510078031640664,
+          "observed": 0.3972602739726027,
+          "n": 219
+        },
+        {
+          "bin": 9,
+          "mean_pred": 0.9739874666937903,
+          "observed": 0.5728715728715729,
+          "n": 693
+        }
+      ]
+    }
+  },
+  "metrics": {
+    "bm25_expanded": {
+      "test": {
+        "head10": {
+          "aupr": 0.2827463262848938,
+          "aupr_ci": [
+            0.25340233298905446,
+            0.31395432991767613
+          ],
+          "p80": 0.0
+        },
+        "all41": {
+          "aupr": 0.23137764597041563,
+          "aupr_ci": [
+            0.2069575136221241,
+            0.26005466080827727
+          ],
+          "p80": 0.0
+        }
+      },
+      "validation": {
+        "head10": {
+          "aupr": 0.29815806584366006,
+          "aupr_ci": [
+            0.24355698441488324,
+            0.35086791482838403
+          ],
+          "p80": 0.0
+        },
+        "all41": {
+          "aupr": 0.2751959674421931,
+          "aupr_ci": [
+            0.23109715649060777,
+            0.32136438710882914
+          ],
+          "p80": 0.0
+        }
+      }
+    },
+    "bm25_optuna_best": {
+      "test": {
+        "head10": {
+          "aupr": 0.3422372606424638,
+          "aupr_ci": [
+            0.31021060413902557,
+            0.3772576634181474
+          ],
+          "p80": 0.0
+        },
+        "all41": {
+          "aupr": 0.2846068356378584,
+          "aupr_ci": [
+            0.25895101919450736,
+            0.3125775343202412
+          ],
+          "p80": 0.0
+        }
+      },
+      "validation": {
+        "head10": {
+          "aupr": 0.36380464858830996,
+          "aupr_ci": [
+            0.30394242395927806,
+            0.41936044709478526
+          ],
+          "p80": 0.0
+        },
+        "all41": {
+          "aupr": 0.3587530964574742,
+          "aupr_ci": [
+            0.3120851377237621,
+            0.4058743541344653
+          ],
+          "p80": 0.0
+        }
+      }
+    },
+    "bm25_question": {
+      "test": {
+        "head10": {
+          "aupr": 0.11807244153793511,
+          "aupr_ci": [
+            0.10048486160197845,
+            0.14001929537536215
+          ],
+          "p80": 0.0
+        },
+        "all41": {
+          "aupr": 0.0966852099017522,
+          "aupr_ci": [
+            0.08088282422961951,
+            0.11964652400035845
+          ],
+          "p80": 0.0
+        }
+      },
+      "validation": {
+        "head10": {
+          "aupr": 0.11997500618870023,
+          "aupr_ci": [
+            0.09154322477743695,
+            0.15181654427282282
+          ],
+          "p80": 0.0
+        },
+        "all41": {
+          "aupr": 0.11984225791888112,
+          "aupr_ci": [
+            0.09631477230726143,
+            0.15027517492624945
+          ],
+          "p80": 0.0
+        }
+      }
+    },
+    "cuad_official_roberta_base": {
+      "test": {
+        "head10": {
+          "aupr": 0.6757200997690918,
+          "aupr_ci": [
+            0.6435634499528448,
+            0.7094336466304005
+          ],
+          "p80": 0.632172131147541
+        },
+        "all41": {
+          "aupr": 0.37782238230197107,
+          "aupr_ci": [
+            0.35202471151586145,
+            0.40642728002219675
+          ],
+          "p80": 0.2714196372732958
+        }
+      }
+    },
+    "cuad_released_roberta_base_predictions": {
+      "test": {
+        "head10": {
+          "aupr": 0.702335971375342,
+          "aupr_ci": [
+            0.6706879445546253,
+            0.735820822826176
+          ],
+          "p80": 0.6646803900325027
+        },
+        "all41": {
+          "aupr": 0.4258562746289796,
+          "aupr_ci": [
+            0.39882618467093534,
+            0.45687616578994666
+          ],
+          "p80": 0.31130839761315676
+        }
+      }
+    },
+    "encoder_qa_deberta_v3_base": {
+      "test": {
+        "head10": {
+          "aupr": 0.564999762661569,
+          "aupr_ci": [
+            0.5295011529757097,
+            0.6006124747972972
+          ],
+          "p80": 0.0
+        },
+        "all41": {
+          "aupr": 0.39741919414431853,
+          "aupr_ci": [
+            0.3657294394210145,
+            0.4288395226494864
+          ],
+          "p80": 0.0
+        }
+      },
+      "validation": {
+        "head10": {
+          "aupr": 0.5604587681481752,
+          "aupr_ci": [
+            0.4919523265926785,
+            0.6246769251259077
+          ],
+          "p80": 0.0
+        },
+        "all41": {
+          "aupr": 0.3955308925579876,
+          "aupr_ci": [
+            0.3471010669462586,
+            0.444946526402931
+          ],
+          "p80": 0.0
+        }
+      }
+    },
+    "encoder_qa_deberta_v3_base_per_answer": {
+      "test": {
+        "head10": {
+          "aupr": 0.683522669064517,
+          "aupr_ci": [
+            0.6530154902515032,
+            0.7169615591323943
+          ],
+          "p80": 0.6689014956162971
+        },
+        "all41": {
+          "aupr": 0.46930391791362785,
+          "aupr_ci": [
+            0.438203269577,
+            0.5042363934358604
+          ],
+          "p80": 0.4706796979120391
+        }
+      },
+      "validation": {
+        "head10": {
+          "aupr": 0.6715128597084185,
+          "aupr_ci": [
+            0.5990189436684787,
+            0.7402441447727289
+          ],
+          "p80": 0.6528925619834711
+        },
+        "all41": {
+          "aupr": 0.46424467038551326,
+          "aupr_ci": [
+            0.40935765550593634,
+            0.5227405571148013
+          ],
+          "p80": 0.4365079365079365
+        }
+      }
+    },
+    "smoke_encoder_qa_deberta_v3_base": {
+      "test": {
+        "head10": {
+          "aupr": 0.00774971297359357,
+          "aupr_ci": [
+            0.00774971297359357,
+            0.00774971297359357
+          ],
+          "p80": 0.0
+        },
+        "all41": {
+          "aupr": 0.0014094310074821645,
+          "aupr_ci": [
+            0.0014094310074821645,
+            0.0014094310074821645
+          ],
+          "p80": 0.0
+        }
+      },
+      "validation": {
+        "head10": {
+          "aupr": 0.006492384989794316,
+          "aupr_ci": [
+            0.006492384989794316,
+            0.006492384989794316
+          ],
+          "p80": 0.0
+        },
+        "all41": {
+          "aupr": 0.0008811423169632416,
+          "aupr_ci": [
+            0.0008811423169632416,
+            0.0008811423169632416
+          ],
+          "p80": 0.0
+        }
+      }
+    },
+    "smoke_encoder_qa_deberta_v3_base_per_answer": {
+      "test": {
+        "head10": {
+          "aupr": 0.00774971297359357,
+          "aupr_ci": [
+            0.00774971297359357,
+            0.00774971297359357
+          ],
+          "p80": 0.0
+        },
+        "all41": {
+          "aupr": 0.0014094310074821645,
+          "aupr_ci": [
+            0.0014094310074821645,
+            0.0014094310074821645
+          ],
+          "p80": 0.0
+        }
+      },
+      "validation": {
+        "head10": {
+          "aupr": 0.006492384989794316,
+          "aupr_ci": [
+            0.006492384989794316,
+            0.006492384989794316
+          ],
+          "p80": 0.0
+        },
+        "all41": {
+          "aupr": 0.0008811423169632416,
+          "aupr_ci": [
+            0.0008811423169632416,
+            0.0008811423169632416
+          ],
+          "p80": 0.0
+        }
+      }
+    },
+    "smoke_track_a_qlora": {
+      "test": {
+        "head10": {
+          "aupr": 0.0,
+          "aupr_ci": [
+            0.0,
+            0.0
+          ],
+          "p80": 0.0
+        },
+        "all41": {
+          "aupr": 0.0,
+          "aupr_ci": [
+            0.0,
+            0.0
+          ],
+          "p80": 0.0
+        }
+      },
+      "validation": {
+        "head10": {
+          "aupr": 0.0,
+          "aupr_ci": [
+            0.0,
+            0.0
+          ],
+          "p80": 0.0
+        },
+        "all41": {
+          "aupr": 0.0,
+          "aupr_ci": [
+            0.0,
+            0.0
+          ],
+          "p80": 0.0
+        }
+      }
+    }
+  },
+  "mlflow_runs": [
+    {
+      "id": "d1e9c984",
+      "name": "prepare_cuad",
+      "experiment": "legalsum-data",
+      "status": "FINISHED",
+      "start_ms": 1792965033229,
+      "n_params": 4,
+      "n_metrics": 8,
+      "git": "4d1fb33"
+    },
+    {
+      "id": "6255e61f",
+      "name": "prepare_cuad",
+      "experiment": "legalsum-data",
+      "status": "FINISHED",
+      "start_ms": 1792965912538,
+      "n_params": 4,
+      "n_metrics": 8,
+      "git": "510528d"
+    },
+    {
+      "id": "9fa5552c",
+      "name": "bm25_question",
+      "experiment": "legalsum-baselines",
+      "status": "FINISHED",
+      "start_ms": 1792969069641,
+      "n_params": 7,
+      "n_metrics": 16,
+      "git": "2f1d716"
+    },
+    {
+      "id": "3d807f0f",
+      "name": "bm25_expanded",
+      "experiment": "legalsum-baselines",
+      "status": "FINISHED",
+      "start_ms": 1792969098417,
+      "n_params": 7,
+      "n_metrics": 16,
+      "git": "2f1d716"
+    },
+    {
+      "id": "f1b85bdd",
+      "name": "smoke_encoder_qa_deberta_v3_base",
+      "experiment": "legalsum-baselines",
+      "status": "FINISHED",
+      "start_ms": 1792969319783,
+      "n_params": 8,
+      "n_metrics": 16,
+      "git": "2f1d716"
+    },
+    {
+      "id": "0ace5852",
+      "name": "bm25_question",
+      "experiment": "legalsum-baselines",
+      "status": "FINISHED",
+      "start_ms": 1792970471730,
+      "n_params": 7,
+      "n_metrics": 16,
+      "git": "b82ecc9"
+    },
+    {
+      "id": "f831a78a",
+      "name": "bm25_expanded",
+      "experiment": "legalsum-baselines",
+      "status": "FINISHED",
+      "start_ms": 1792970534656,
+      "n_params": 7,
+      "n_metrics": 16,
+      "git": "b82ecc9"
+    },
+    {
+      "id": "61b13e7f",
+      "name": "cuad_released_roberta_base_predictions",
+      "experiment": "legalsum-baselines",
+      "status": "FINISHED",
+      "start_ms": 1792985796450,
+      "n_params": 0,
+      "n_metrics": 6,
+      "git": "b82ecc9"
+    },
+    {
+      "id": "8075af8e",
+      "name": "cuad_released_roberta_base_predictions",
+      "experiment": "legalsum-baselines",
+      "status": "FINISHED",
+      "start_ms": 1792985849657,
+      "n_params": 0,
+      "n_metrics": 6,
+      "git": "4792e90"
+    },
+    {
+      "id": "f7fb9592",
+      "name": "smoke_track_a_qlora",
+      "experiment": "legalsum-baselines",
+      "status": "FINISHED",
+      "start_ms": 1792990559630,
+      "n_params": 7,
+      "n_metrics": 16,
+      "git": "6f06b4f"
+    },
+    {
+      "id": "9147e917",
+      "name": "verifier_validation",
+      "experiment": "legalsum-verification",
+      "status": "FINISHED",
+      "start_ms": 1793041723894,
+      "n_params": 0,
+      "n_metrics": 6,
+      "git": "f3da263"
+    },
+    {
+      "id": "80be3416",
+      "name": "smoke_encoder_qa_deberta_v3_base",
+      "experiment": "legalsum-baselines",
+      "status": "FINISHED",
+      "start_ms": 1794765853244,
+      "n_params": 8,
+      "n_metrics": 16,
+      "git": "b5c5bed"
+    },
+    {
+      "id": "e8b3c763",
+      "name": "smoke_encoder_qa_deberta_v3_base",
+      "experiment": "legalsum-baselines",
+      "status": "FINISHED",
+      "start_ms": 1794781284491,
+      "n_params": 9,
+      "n_metrics": 16,
+      "git": "694ab27"
+    },
+    {
+      "id": "798daccc",
+      "name": "smoke_encoder_qa_deberta_v3_base",
+      "experiment": "legalsum-baselines",
+      "status": "FINISHED",
+      "start_ms": 1794781450046,
+      "n_params": 9,
+      "n_metrics": 16,
+      "git": "694ab27"
+    },
+    {
+      "id": "c58ba08f",
+      "name": "smoke_encoder_qa_deberta_v3_base",
+      "experiment": "legalsum-baselines",
+      "status": "FINISHED",
+      "start_ms": 1794781473229,
+      "n_params": 9,
+      "n_metrics": 16,
+      "git": "694ab27"
+    },
+    {
+      "id": "f26e607f",
+      "name": "encoder_qa_deberta_v3_base",
+      "experiment": "legalsum-baselines",
+      "status": "FINISHED",
+      "start_ms": 1794839294918,
+      "n_params": 9,
+      "n_metrics": 16,
+      "git": "21120c0"
+    },
+    {
+      "id": "9f138e59",
+      "name": "cuad_official_roberta_base",
+      "experiment": "legalsum-baselines",
+      "status": "FINISHED",
+      "start_ms": 1794839295436,
+      "n_params": 9,
+      "n_metrics": 8,
+      "git": "21120c0"
+    },
+    {
+      "id": "c48fd208",
+      "name": "smoke_encoder_qa_deberta_v3_base_per_answer",
+      "experiment": "legalsum-baselines",
+      "status": "FINISHED",
+      "start_ms": 1794840953725,
+      "n_params": 9,
+      "n_metrics": 16,
+      "git": "c198e5f"
+    },
+    {
+      "id": "eca56da4",
+      "name": "encoder_qa_deberta_v3_base_per_answer",
+      "experiment": "legalsum-baselines",
+      "status": "FINISHED",
+      "start_ms": 1794908400974,
+      "n_params": 9,
+      "n_metrics": 16,
+      "git": "e7c36b4"
+    },
+    {
+      "id": "8f319832",
+      "name": "bm25_optuna_best",
+      "experiment": "legalsum-baselines",
+      "status": "FINISHED",
+      "start_ms": 1794923634062,
+      "n_params": 10,
+      "n_metrics": 16,
+      "git": "ee2db92"
+    }
+  ]
+}

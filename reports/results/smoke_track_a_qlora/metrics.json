@@ -1,0 +1,80 @@
+{
+  "lineage": {
+    "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+    "config_sha256": "31552a889a9a7518644e528e59b0a365667f6c0c2ca6dcdc0cc0329015ace60b",
+    "git_commit": "6f06b4fb1fb4c5e6157bf6da9cdbb94c0ea82f15",
+    "git_dirty": true,
+    "head10_sha256": "c0a15a2deb5aba10f4f9af868959c760658268169441c4ada930f42606ef9e70",
+    "split_manifest_sha256": "e03627f796ebbf7e034ab8d291fb0a051808295ba02c0cf2c0a1be736b47fb36"
+  },
+  "mlflow_run_id": "f7fb95926f894ef5a8672877627f773e",
+  "model": {
+    "adapter": "C:\\work\\legalsum\\checkpoints\\smoke_track_a_qlora",
+    "max_new_tokens": 48,
+    "model": "trl-internal-testing/tiny-Qwen2ForCausalLM-2.5",
+    "retrieval": "bm25 4000/3000 chars",
+    "revision": null,
+    "windows_per_category": 1
+  },
+  "notes": "SMOKE TEST - tiny random model, numbers are meaningless. Retrieval top-1 windows; window recall {'validation': {'gold_spans': 30, 'window_recall': 0.5333333333333333}, 'test': {'gold_spans': 26, 'window_recall': 0.3076923076923077}}.",
+  "span_threshold": {
+    "source": "validation",
+    "value": 0.99
+  },
+  "splits": {
+    "test": {
+      "all41": {
+        "aupr": 0.0,
+        "max_recall": 0.0,
+        "n_gold": 26,
+        "prec_at_80_recall": 0.0,
+        "prec_at_90_recall": 0.0,
+        "span_f1": 0.0,
+        "span_precision": 0.0,
+        "span_recall": 0.0,
+        "span_threshold": 0.99
+      },
+      "contract_ids_sha256": "84ed573b4f839e13d1e1d83fc15edf4859a3cb49396569935ee559e541b2f99e",
+      "head10": {
+        "aupr": 0.0,
+        "max_recall": 0.0,
+        "n_gold": 26,
+        "prec_at_80_recall": 0.0,
+        "prec_at_90_recall": 0.0,
+        "span_f1": 0.0,
+        "span_precision": 0.0,
+        "span_recall": 0.0,
+        "span_threshold": 0.99
+      },
+      "n_contracts": 2,
+      "seconds_per_contract": 6.347437750548124
+    },
+    "validation": {
+      "all41": {
+        "aupr": 0.0,
+        "max_recall": 0.0,
+        "n_gold": 30,
+        "prec_at_80_recall": 0.0,
+        "prec_at_90_recall": 0.0,
+        "span_f1": 0.0,
+        "span_precision": 0.0,
+        "span_recall": 0.0,
+        "span_threshold": 0.99
+      },
+      "contract_ids_sha256": "844b380b49967420cb453a0981e22e65857498ee8a81a4857d14b16586fdc2ba",
+      "head10": {
+        "aupr": 0.0,
+        "max_recall": 0.0,
+        "n_gold": 30,
+        "prec_at_80_recall": 0.0,
+        "prec_at_90_recall": 0.0,
+        "span_f1": 0.0,
+        "span_precision": 0.0,
+        "span_recall": 0.0,
+        "span_threshold": 0.99
+      },
+      "n_contracts": 2,
+      "seconds_per_contract": 19.187414900399745
+    }
+  }
+}

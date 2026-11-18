@@ -1,0 +1,35 @@
+extends: ../eval.yaml
+
+run:
+  name: encoder_qa_deberta_v3_base_per_answer   # D-024 fix; first run kept as encoder_qa_deberta_v3_base
+  track: baseline
+
+model:
+  # Trained here on the project's train split (367 contracts). A CUDA GPU is required for a
+  # real run; the CPU path exists for smoke tests only.
+  name_or_path: microsoft/deberta-v3-base
+  revision: 8ccc9b6f36199bec6961081d44eb72fb3f7353f3   # pinned 2026-10-26 (MIT)
+  max_seq_length: 512
+  doc_stride: 256
+  n_best: 20
+  max_query_tokens: 64               # CUAD max_query_length
+
+training:
+  epochs: 4                          # CUAD paper setting for base models
+  learning_rate: 1.0e-4              # CUAD used 1e-4 for roberta-base; tune on validation
+  batch_size: 8
+  grad_accumulation: 4
+  warmup_ratio: 0.06
+  weight_decay: 0.01
+  fp16: auto                         # true on CUDA, false on CPU
+  negative_ratio: 1.0                # negatives kept = ratio x positives (CUAD balanced 1:1)
+  save_steps: 300                    # frequent saves: free Colab sessions can drop
+  logging_steps: 50
+
+smoke:
+  name_or_path: hf-internal-testing/tiny-random-RobertaForQuestionAnswering
+  train_contracts: 3
+  eval_contracts: 2
+  max_steps: 5
+  max_seq_length: 256                # tiny test model has only 512 position slots
+  doc_stride: 128

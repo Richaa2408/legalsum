@@ -1,0 +1,7 @@
+# Keep committed text byte-stable across Windows/Linux so manifest hashes reproduce.
+* text=auto eol=lf
+*.json text eol=lf
+*.jsonl text eol=lf
+*.yaml text eol=lf
+*.zip binary
+*.png binary

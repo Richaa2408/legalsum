@@ -1,0 +1,112 @@
+{
+  "lineage": {
+    "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+    "config_sha256": "94c19ab777aeac5e435a1ff5308bd478dcc086789f01c2444b67730ce63a0736",
+    "git_commit": "ee2db92fa9a4fe3d4cddb8237d2bd7af1c25e559",
+    "git_dirty": true,
+    "head10_sha256": "c0a15a2deb5aba10f4f9af868959c760658268169441c4ada930f42606ef9e70",
+    "split_manifest_sha256": "e03627f796ebbf7e034ab8d291fb0a051808295ba02c0cf2c0a1be736b47fb36"
+  },
+  "mlflow_run_id": "8f319832e23c4de4958a1b5fa89a14e8",
+  "model": {
+    "b": 0.5207293628751899,
+    "expansion_terms": 80,
+    "k1": 0.6060526118675027,
+    "query": "expanded",
+    "top_k": 10,
+    "vocab": 27695
+  },
+  "notes": "Optuna best of 40 TPE trials (reports/results/bm25_optuna). IDF/expansion fitted on train; calibration and span threshold on validation.",
+  "span_threshold": {
+    "source": "validation",
+    "value": 0.16999999999999926
+  },
+  "splits": {
+    "test": {
+      "all41": {
+        "aupr": 0.2846068356378584,
+        "aupr_ci95": [
+          0.25895101919450736,
+          0.3125775343202412
+        ],
+        "max_recall": 0.5645100264850549,
+        "n_gold": 2643,
+        "prec_at_80_recall": 0.0,
+        "prec_at_80_recall_ci95": [
+          0.0,
+          0.0
+        ],
+        "prec_at_90_recall": 0.0,
+        "span_f1": 0.3050915677198632,
+        "span_precision": 0.32588134135855545,
+        "span_recall": 0.2867953083617102,
+        "span_threshold": 0.16999999999999926
+      },
+      "contract_ids_sha256": "bf0a899f127525b13269833ddfd3ffa0fc97d9eb9162ded72874c7b0faa75f00",
+      "head10": {
+        "aupr": 0.3422372606424638,
+        "aupr_ci95": [
+          0.31021060413902557,
+          0.3772576634181474
+        ],
+        "max_recall": 0.49731543624161073,
+        "n_gold": 1490,
+        "prec_at_80_recall": 0.0,
+        "prec_at_80_recall_ci95": [
+          0.0,
+          0.0
+        ],
+        "prec_at_90_recall": 0.0,
+        "span_f1": 0.3002544529262087,
+        "span_precision": 0.3275178429817605,
+        "span_recall": 0.2771812080536913,
+        "span_threshold": 0.16999999999999926
+      },
+      "n_contracts": 102,
+      "seconds_per_contract": 0.13381448627435877
+    },
+    "validation": {
+      "all41": {
+        "aupr": 0.3587530964574742,
+        "aupr_ci95": [
+          0.3120851377237621,
+          0.4058743541344653
+        ],
+        "max_recall": 0.5946445060018467,
+        "n_gold": 1083,
+        "prec_at_80_recall": 0.0,
+        "prec_at_80_recall_ci95": [
+          0.0,
+          0.0
+        ],
+        "prec_at_90_recall": 0.0,
+        "span_f1": 0.3535016674606955,
+        "span_precision": 0.36515748031496065,
+        "span_recall": 0.3425669436749769,
+        "span_threshold": 0.16999999999999926
+      },
+      "contract_ids_sha256": "1b237faf25bb8447ebc8768c919a647eabfc5bdbd0246ac1568cca0ee5f93c54",
+      "head10": {
+        "aupr": 0.36380464858830996,
+        "aupr_ci95": [
+          0.30394242395927806,
+          0.41936044709478526
+        ],
+        "max_recall": 0.5213523131672598,
+        "n_gold": 562,
+        "prec_at_80_recall": 0.0,
+        "prec_at_80_recall_ci95": [
+          0.0,
+          0.0
+        ],
+        "prec_at_90_recall": 0.0,
+        "span_f1": 0.30560578661844484,
+        "span_precision": 0.31066176470588236,
+        "span_recall": 0.30071174377224197,
+        "span_threshold": 0.16999999999999926
+      },
+      "n_contracts": 41,
+      "seconds_per_contract": 0.09615752926925425
+    }
+  }
+}

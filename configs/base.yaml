@@ -1,0 +1,48 @@
+# Shared settings. Every other config `extends` this file; keys there override keys here.
+project: legalsum
+seed: 13
+
+paths:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  derived_dir: data/derived
+  manifests_dir: data/manifests
+  reports_dir: reports
+  checkpoints_dir: checkpoints
+
+dataset:
+  name: CUAD
+  version: "v1"                       # JSON field `version` inside the archive is "aok_v1.0"
+  licence: CC-BY-4.0                  # verified 2026-10-26 from the dataset card and loader script
+  # Official distribution: data.zip in the Atticus Project GitHub repo, pinned to a commit.
+  source_url: https://raw.githubusercontent.com/The-Atticus-Project/cuad/67faa0e6023b04fcaae6cc09497ab00e5d63a2a2/data.zip
+  source_commit: 67faa0e6023b04fcaae6cc09497ab00e5d63a2a2
+  archive_sha256: f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a
+  archive_bytes: 18309308
+  official_train_file: train_separate_questions.json   # 408 contracts
+  official_test_file: test.json                        # 102 contracts
+  expected_train_contracts: 408
+  expected_test_contracts: 102
+  num_categories: 41
+
+split:
+  # Validation is carved out of the official TRAIN contracts only, grouped by contract.
+  # The official test file is never read by training or model-selection code.
+  validation_fraction: 0.10
+  validation_seed: 13
+
+tracking:
+  # Local, self-hosted; no remote tracking server. MLflow 3 rejects the plain file store.
+  tracking_uri: sqlite:///mlruns/mlflow.db
+  artifact_root: mlruns/artifacts
+  experiment: legalsum
+
+policy:
+  # Hard project constraints (see docs/decisions.md). These are validated as literals:
+  # a config that sets any of them otherwise fails to load.
+  require_citation_per_sentence: true
+  allow_abstention: true
+  allow_proprietary_inference_api: false
+  not_legal_advice_notice: >-
+    This output is machine-generated for research purposes only. It is not legal advice
+    and must be reviewed and approved by a qualified lawyer before any use.

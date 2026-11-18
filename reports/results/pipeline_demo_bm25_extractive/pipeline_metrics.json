@@ -1,0 +1,28 @@
+{
+  "split": "validation",
+  "contracts": 2,
+  "categories": "head10",
+  "thresholds": {
+    "t_found": 0.49999999999999956,
+    "t_absent": 0.001,
+    "target_precision": 0.8,
+    "target_recall": 0.95,
+    "achieved_precision": 0.8130841121495327,
+    "achieved_recall": 0.9725085910652921
+  },
+  "clauses": 20,
+  "status_counts": {
+    "abstain": 11,
+    "found": 9
+  },
+  "abstain_reasons": {
+    "uncertain_localisation": 11
+  },
+  "draft_sentences_verified": 10,
+  "unsupported_claim_rate_pre_verification": 0.0,
+  "emitted_sentences": 10,
+  "citation_coverage_emitted": 1.0,
+  "rejected_uncited_drafts": 0,
+  "flag_counts": {},
+  "note": "demo: CPU path check, not a result"
+}

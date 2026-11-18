@@ -1,0 +1,34 @@
+{
+  "split": "validation",
+  "window_chars": 4000,
+  "stride": 3000,
+  "definition": "share of gold spans fully inside one of the top-k BM25-expanded windows of their category",
+  "recall_by_k": {
+    "1": {
+      "all41": 0.4533702677746999,
+      "head10": 0.4288256227758007
+    },
+    "2": {
+      "all41": 0.5780240073868883,
+      "head10": 0.5355871886120996
+    },
+    "3": {
+      "all41": 0.6768236380424746,
+      "head10": 0.6459074733096085
+    },
+    "5": {
+      "all41": 0.7931671283471837,
+      "head10": 0.7740213523131673
+    }
+  },
+  "recall_by_k_first_window_forced": {
+    "3": {
+      "all41": 0.7414589104339797,
+      "head10": 0.8327402135231317
+    },
+    "5": {
+      "all41": 0.840258541089566,
+      "head10": 0.8985765124555161
+    }
+  }
+}

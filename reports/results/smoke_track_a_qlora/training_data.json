@@ -1,0 +1,16 @@
+{
+  "build": {
+    "gold_spans": 50,
+    "gold_spans_in_examples": 46,
+    "negatives_hard": 4,
+    "negatives_random": 28,
+    "positives": 32,
+    "skipped_partial": 8
+  },
+  "recall_note": "gold spans in examples / gold spans",
+  "train": {
+    "encoded": 16,
+    "examples": 16,
+    "too_long": 0
+  }
+}
