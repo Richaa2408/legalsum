@@ -1,0 +1,271 @@
+const { d, P, C, H1, H2, H3, PREH, UL, TBL, FIGURE, EQ, MATH, PB, marker, nextFig, nextTab, nextEq, FIG } = require("./lib");
+
+const STUDENTS = [["Richa Monserate", "2410788"], ["Niyush Bhandare", "2409222"], ["Aditya Prasad", "2409084"]];
+
+function cover() {
+  const big = { size: 32, bold: true };
+  return [
+    C("[NAME OF THE INSTITUTION]", { run: { size: 32, bold: true }, before: 600 }),
+    C("[Department of Computer Science and Engineering (AI & ML)]", { run: { size: 26 } }),
+    C("[Course code]: Project Life Cycle Management", { run: { size: 24 }, after: 600 }),
+    C("FINAL PROJECT IMPLEMENTATION REPORT", { run: { size: 24, bold: true } }),
+    C("LegalSum: LLM-Powered Legal Document Summarisation and Clause Extraction", { run: big, after: 120 }),
+    C("Grounded clause localisation with cited, verifiable summaries on the CUAD contract dataset", { run: { size: 24, italics: true }, after: 600 }),
+    C("Group: [Group number] (Team Voyagers)", { run: { size: 24 }, after: 240 }),
+    C("Submitted by", { run: { size: 24, bold: true } }),
+    ...STUDENTS.map(([n, r]) => C(`${n}  ·  App ID ${r}`, { run: { size: 24 }, after: 40 })),
+    C("Under the guidance of", { run: { size: 24, bold: true }, before: 360 }),
+    C("[Faculty mentor name and designation]", { run: { size: 24 }, after: 600 }),
+    C("Third Year B.Tech, Computer Science (AI & ML)", { run: { size: 24 } }),
+    C("Academic year 2026–27", { run: { size: 24 } }),
+  ];
+}
+
+function prelims() {
+  const sig = (who) => new d.Paragraph({ spacing: { before: 720, after: 0 }, tabStops: [{ type: d.TabStopType.RIGHT, position: 9026 }],
+    children: [new d.TextRun(`${who}`)] });
+  return [
+    PREH("Certificate of Project Completion"),
+    P("This is to certify that the project report entitled **“LegalSum: LLM-Powered Legal Document Summarisation and Clause Extraction”** is a bona fide record of the work carried out by Richa Monserate (App ID 2410788), Niyush Bhandare (App ID 2409222) and Aditya Prasad (App ID 2409084) of the Third Year B.Tech programme in Computer Science (AI & ML), in partial fulfilment of the requirements of the course Project Life Cycle Management during the academic year 2026–27, under my supervision and guidance."),
+    P("The work reported here has been verified against the project repository, the experiment-tracking records and the evaluation outputs submitted with this report."),
+    sig("Faculty mentor: ______________________________          Date: ______________"),
+    sig("Head of Department: __________________________          Seal of the institution"),
+
+    PREH("Declaration of Originality"),
+    P("We declare that this report and the software it describes are our own work, carried out as a group for the course Project Life Cycle Management. Where we have used the work of others (datasets, pretrained models, published methods and software libraries), it is acknowledged in the text and listed in the References."),
+    P("All experimental results in this report were produced by the code in our repository and are traceable to MLflow run identifiers. Work that is designed or implemented but not yet evaluated is marked as **pending** or **proposed**, and is not presented as completed. No result in this report was copied, estimated or invented."),
+    P("This report has not been submitted, in whole or in part, for any other degree, diploma or course."),
+    ...STUDENTS.map(([n, r]) => sig(`${n} (App ID ${r})      Signature: ______________________`)),
+    sig("Place: ______________          Date: ______________"),
+
+    PREH("Acknowledgement"),
+    P("We thank our faculty mentor, [Faculty mentor name], for guidance throughout the project, for reviewing our feasibility analysis and for pushing us to measure, rather than assume, the reliability of our system. We thank the Department of [Department] at [Institution] for the course structure that framed this work as a full machine learning life cycle."),
+    P("We are grateful to The Atticus Project for releasing the Contract Understanding Atticus Dataset (CUAD) under a Creative Commons licence, and to the authors of CUAD, DeBERTa, RoBERTa, Mistral and the open-source libraries we built on (PyTorch, Hugging Face Transformers, scikit-learn, Optuna and MLflow). GPU time was provided by the free tiers of Kaggle and Google Colab."),
+
+    PREH("Abstract"),
+    P("Commercial contracts are long (median 33,000 characters in our corpus), and a summarisation tool that invents content is worse than none. This project, LegalSum, builds a self-hosted system that, for each of 41 clause categories, either locates the clause and summarises it with a citation for every sentence, or explicitly abstains when the evidence is weak."),
+    P("We used the Contract Understanding Atticus Dataset (CUAD v1): 510 contracts from SEC EDGAR filings with 13,823 lawyer-annotated spans, licensed CC BY 4.0. The official 102-contract test split was kept untouched. The methodology follows CRISP-DM. Clause localisation is framed as extractive question answering, a token-level classification problem. We compared a BM25 retrieval baseline, the CUAD authors’ RoBERTa-base, and our own fine-tuned DeBERTa-v3-base. Tools: Python, PyTorch, Hugging Face Transformers, scikit-learn, Optuna, MLflow, Git/GitHub, and Kaggle/Colab GPUs."),
+    P("The best model is DeBERTa-v3-base trained with one feature per gold answer. On the official test split it reaches AUPR 0.684 and precision at 80% recall of 0.669 on the ten most frequent categories, against a target of 0.40. It is level with RoBERTa-base on those ten and better across all 41 categories (AUPR 0.469 vs 0.378, non-overlapping 95% confidence intervals). An Optuna study raised the BM25 baseline’s test AUPR from 0.283 to 0.342. Isotonic calibration cut the Brier score of clause-presence probabilities from 0.179 to 0.107. The verification layer detects 87.1% of synthetic unsupported claims."),
+    P("The system is a working prototype run from the command line; it is not deployed as a service. End-to-end summary quality on GPU, the generative Track A evaluation and adversarial testing are pending. Main limitations: one training seed, weak performance on rare clause types, and verification measured only on synthetic errors."),
+
+    PREH("Table of Contents"), marker("[[TOC]]"),
+    PREH("List of Figures"), marker("[[LOF]]"),
+    PREH("List of Tables"), marker("[[LOT]]"),
+    PREH("List of Abbreviations"),
+    ...TBL("Abbreviations used in this report", ["Abbreviation", "Meaning"], [
+      ["AUPR", "Area under the precision–recall curve"], ["API", "Application programming interface"],
+      ["BM25", "Best Matching 25 (probabilistic retrieval ranking function)"], ["CC BY 4.0", "Creative Commons Attribution 4.0 licence"],
+      ["CI", "Confidence interval (statistics); continuous integration (software), by context"], ["CI/CD", "Continuous integration / continuous delivery"],
+      ["CRISP-DM", "Cross-Industry Standard Process for Data Mining"], ["CUAD", "Contract Understanding Atticus Dataset"],
+      ["DeBERTa", "Decoding-enhanced BERT with disentangled attention"], ["ECE", "Expected calibration error"],
+      ["EDA", "Exploratory data analysis"], ["EDGAR", "SEC Electronic Data Gathering, Analysis and Retrieval system"],
+      ["FN / FP", "False negative / false positive"], ["FR / NFR", "Functional / non-functional requirement"],
+      ["GPU", "Graphics processing unit"], ["IDF", "Inverse document frequency"], ["IQR", "Interquartile range"],
+      ["IoU", "Intersection over union"], ["JV", "Joint venture"], ["LLM", "Large language model"],
+      ["MCAR / MAR / MNAR", "Missing completely at random / at random / not at random"], ["MLflow", "Open-source ML experiment-tracking platform"],
+      ["NF4", "4-bit NormalFloat quantisation"], ["NFKC", "Unicode normalisation form compatibility composition"],
+      ["NLI", "Natural language inference"], ["P@80R", "Precision at 80% recall"], ["QA", "Question answering"],
+      ["QLoRA", "Quantised low-rank adaptation"], ["RoBERTa", "Robustly optimised BERT pretraining approach"],
+      ["SEC", "U.S. Securities and Exchange Commission"], ["SHA-256", "Secure Hash Algorithm, 256-bit"],
+      ["TDSP", "Microsoft Team Data Science Process"], ["TPE", "Tree-structured Parzen estimator (Optuna sampler)"],
+      ["T4", "NVIDIA Tesla T4 GPU (16 GB)"],
+    ], [1.3, 4]),
+  ];
+}
+
+function ch1() {
+  return [
+    H1("Project Introduction and Problem Definition"),
+    P("*Mapped to: project initiation, feasibility and requirements.*"),
+    H2("1.1 Introduction"),
+    P("Contract review is one of the most time-consuming tasks in commercial legal practice. Before a merger, an audit or a renewal, lawyers read every agreement to find the clauses that carry risk or obligations: who the parties are, when the contract expires, whether it can be assigned, whether liability is capped, which law governs it. The repetitive, expensive nature of this review is the stated motivation for the CUAD dataset [1]."),
+    P("Large language models can now summarise long documents fluently, but fluency is the problem in a legal setting. A model that paraphrases a clause it has not actually found, or turns “shall” into “may”, produces an answer that looks authoritative and is wrong. For legal review, the useful question is not “can the model summarise?” but “can every statement it makes be checked against the contract, and does it know when to say nothing?”"),
+    P("LegalSum addresses that question. It treats clause finding and summarisation as separate, checkable steps: first locate the exact span of text for each clause type, then summarise only from that evidence, cite the source span for every sentence, verify each sentence against its source, and abstain when the evidence is weak."),
+    H2("1.2 Problem Statement"),
+    P("Given a commercial contract in plain text, for each of the 41 CUAD clause categories, the system must return one of three outcomes:"),
+    ...UL(["**Found:** one or more character-exact spans in the original contract, with a plain-language summary in which every sentence cites its source span;",
+      "**Absent:** a confident statement that the contract contains no clause of that type;",
+      "**Abstain:** an explicit statement that the system could not decide, with the candidate evidence passed to a human reviewer."]),
+    P("The central technical problem is clause localisation in very long, inconsistently formatted documents where two thirds of the contract–category pairs have no answer at all. The central product problem is trust: every output must be verifiable, and the system’s error rate must be measured and reported, never hidden."),
+    H2("1.3 Project Objectives"),
+    ...TBL("Measurable project objectives", ["ID", "Objective", "Measure and target"], [
+      ["O1", "Locate clauses reliably on the ten most frequent categories (head-10)", "Precision at 80% recall (P@80R) ≥ 0.40 on the official CUAD test split, with a margin over the strongest baseline (NFR-1)"],
+      ["O2", "Cover all 41 categories, not just the easy ones", "Report AUPR and P@80R for all 41 with 95% bootstrap confidence intervals"],
+      ["O3", "Cite every summary sentence", "Citation coverage = 100% of emitted sentences (NFR-3, FR-2)"],
+      ["O4", "Detect unsupported claims before they reach a user", "Verifier routing recall ≥ 0.80 on labelled unsupported sentences (NFR-4)"],
+      ["O5", "Abstain instead of guessing", "Abstention state distinct from found/absent; thresholds fitted on validation (FR-3)"],
+      ["O6", "Be reproducible and self-hosted", "Every reported number tied to an MLflow run, a git commit and pinned data hashes; no hosted LLM API (NFR-7, ETH-2)"],
+    ], [0.5, 2.6, 3.2]),
+    H2("1.4 Proposed AI/ML Solution"),
+    P(`The solution is a six-stage pipeline, shown in ${nextFig()}. The contract is normalised while keeping an exact map back to the original characters; it is split into overlapping windows; an extractive question-answering model (DeBERTa-v3-base, fine-tuned by us) proposes candidate spans for each clause category; a summariser writes only from those spans; a natural language inference (NLI) model and deterministic rule checks verify each sentence; and a decision step returns found, review or abstain.`),
+    ...FIGURE(FIG + "fig_deployment.png", "LegalSum inference pipeline, from user request to cited review output", 6.3),
+    P("Two architectures share one interface. **Track B** (selected) uses the encoder to localise spans and a decoder (Mistral-7B-Instruct) only to summarise the spans it is given. **Track A** (alternative) fine-tunes the decoder with QLoRA to localise and summarise in one step. The expected benefits are a large reduction in reading time for routine clauses, exact citations a lawyer can check in seconds, and a measured, published error rate."),
+    H2("1.5 Project Scope"),
+    ...TBL("Scope definition", ["Included", "Excluded"], [
+      ["41 CUAD clause categories in English commercial contracts from SEC EDGAR", "Other jurisdictions, private (unfiled) contracts, other document types"],
+      ["Clause localisation, evidence-only summarisation, citation, verification, abstention", "Legal advice, or judging whether a clause is favourable or risky (CUAD has no risk labels)"],
+      ["Open-weight models run locally or on free GPU notebooks", "Hosted proprietary LLM APIs (blocked by a policy test)"],
+      ["Command-line prototype and review JSON output", "A production web service, user accounts, document management integration"],
+      ["Evaluation on the official CUAD test split", "Evaluation on contracts outside CUAD (no labelled data available)"],
+    ], [1, 1]),
+    H2("1.6 Expected Outcomes and Success Criteria"),
+    P("The project is considered successful if (a) the localiser meets O1 on the untouched test split, with confidence intervals; (b) every emitted summary sentence carries a citation (O3); (c) the verifier meets O4 on its validation set; and (d) every reported result can be regenerated from the repository and traced to an MLflow run (O6). Chapter 15 assesses each criterion against the achieved results."),
+  ];
+}
+
+function ch2() {
+  return [
+    H1("Project Life Cycle Frameworks"),
+    H2("2.1 AI/ML Project Life Cycle"),
+    P(`${nextFig()} shows the life cycle we followed. Stages 1–3 (blue) are initiation and data work; stages 4–7 (dark) are modelling and evaluation; stages 8–9 (orange) are deployment and monitoring, which in this project reached prototype and design level respectively. The cycle was iterative: the first DeBERTa evaluation (stage 7) exposed a data-labelling defect that sent us back to stage 5, and the BM25 tuning in stage 6 reused the stage 4 baseline.`),
+    ...FIGURE(FIG + "fig_lifecycle.png", "Project-specific life cycle of LegalSum (blue: data; dark: modelling and evaluation; orange: deployment and monitoring)", 6.4),
+    P("Each stage ended with a recorded decision in the repository’s decision log (`docs/decisions.md`, entries D-001 to D-026). This log is the project’s audit trail: it states what was decided, the evidence, and what would change the decision."),
+    H2("2.2 AI/ML vs Conventional Software Development"),
+    ...TBL("AI/ML development compared with conventional software development, as experienced in this project", ["Aspect", "Conventional software", "AI/ML (LegalSum)"], [
+      ["Specification", "Behaviour is specified by rules written by developers", "Behaviour is learned from 13,823 annotated spans; the specification is the data plus a metric"],
+      ["Testing", "Unit tests assert exact outputs", "Unit and property tests cover the deterministic parts (offsets, metrics, schema); model quality is measured statistically with confidence intervals"],
+      ["Uncertainty", "Low: a feature works or it does not", "High: the first DeBERTa run scored P@80R = 0 because of a labelling defect that no test caught"],
+      ["Reproducibility", "Same code gives the same output", "Also needs pinned data, model revisions, seeds and hardware notes; GPU kernels are not bit-reproducible"],
+      ["Maintenance", "Fix bugs, add features", "Also monitor data drift and calibration, and retrain when contracts or law change"],
+      ["Failure mode", "Crashes and visible errors", "Plausible but wrong output (hallucination), which is why verification and abstention exist"],
+    ], [1, 1.6, 2.2]),
+    H2("2.3 CRISP-DM Framework"),
+    ...TBL("Mapping of project activities to CRISP-DM phases", ["CRISP-DM phase", "LegalSum activities", "Evidence"], [
+      ["Business understanding", "Contract-review problem, requirements FR/NFR/ETH, success criteria, no-legal-advice policy", "Chapter 1, `docs/spec_traceability.md`"],
+      ["Data understanding", "Pinned CUAD download, cross-file consistency checks, EDA of lengths, positions and category frequency", "Chapters 5–6, `reports/eda/`"],
+      ["Data preparation", "Offset-preserving normalisation, windowing, near-duplicate clustering, validation split, QA features", "Chapter 8, `src/legalsum/data/`"],
+      ["Modelling", "BM25, RoBERTa-base, DeBERTa-v3-base; Track A / Track B; Optuna on BM25", "Chapters 9–10"],
+      ["Evaluation", "CUAD protocol (parity-checked), bootstrap CIs, calibration, error and group analysis", "Chapter 11"],
+      ["Deployment", "Command-line pipeline with review JSON; API, container and monitoring designed", "Chapters 12–13"],
+    ], [1.1, 2.6, 1.6]),
+    H2("2.4 Microsoft TDSP Framework"),
+    P("The Team Data Science Process (TDSP) [8] adds team roles, a standard repository structure and version control to the CRISP-DM cycle. We adopted its practical elements:"),
+    ...UL(["**Team collaboration:** one shared GitHub repository; work divided by life-cycle stage (Section 15.2); decisions recorded in `docs/decisions.md` so any member can see why something was done.",
+      "**Version control:** Git for code and configuration; data pinned by commit and SHA-256 rather than stored in Git (the raw text is licensed for attribution and is large); split manifests and their hashes committed.",
+      "**Modelling:** every configuration in YAML under `configs/`, every run logged to MLflow with the git commit, config hash and data hashes.",
+      "**Deployment:** GPU jobs packaged as a bundle (`scripts/export_bundle.py`), run in a notebook on Kaggle or Colab, and results imported back with `scripts/import_gpu_results.py`."]),
+    H2("2.5 Google ML Life Cycle: Project vs Pipeline"),
+    P("Google’s guidance on production ML distinguishes the **ML project** (the one-off work of framing the problem, exploring data and choosing a model) from the **ML pipeline** (the automated, repeatable sequence that ingests data, trains, evaluates and serves) [9]. In LegalSum the project consists of the decisions in Chapters 1–4 and the experiments of Chapters 9–11. The pipeline is the code that turns a pinned archive into evaluated predictions without manual steps: `prepare_data.py` → `run_bm25.py` / `run_encoder_qa.py` → `evaluate_model` → MLflow, and at inference time `run_pipeline.py`. The pipeline is repeatable end to end; the project is not, because it depends on human judgement recorded in the decision log."),
+    H2("2.6 Framework Selection and Justification"),
+    ...TBL("Framework comparison", ["Criterion", "CRISP-DM", "Microsoft TDSP", "Google ML life cycle"], [
+      ["Focus", "Analytical process", "Team process and repository structure", "Production pipelines and MLOps"],
+      ["Iteration", "Explicit loops between phases", "Explicit, with sprints", "Continuous retraining"],
+      ["Team roles", "Not defined", "Defined", "Partly defined"],
+      ["Fit for a student research prototype", "High", "Medium (role overhead)", "Low until deployed"],
+      ["Used in LegalSum", "Primary framework", "Repository and versioning practices", "Project/pipeline separation; monitoring design"],
+    ], [1.4, 1.2, 1.3, 1.4]),
+    P("We adopted **CRISP-DM as the primary framework** because the project is research-heavy: the main risks were in data understanding and evaluation, and CRISP-DM makes the loop from evaluation back to data preparation explicit, which is exactly what happened with the labelling defect. TDSP practices were added for collaboration and versioning, and the Google life cycle informed the separation of project decisions from the automated pipeline and the monitoring design in Chapter 13."),
+  ];
+}
+
+function ch3() {
+  return [
+    H1("Feasibility Analysis and Requirements Engineering"),
+    H2("3.1 Technical Feasibility"),
+    H3("Dataset availability and sufficiency"),
+    P("CUAD v1 is publicly available, pinned by commit and SHA-256, and licensed CC BY 4.0 (Chapter 5). It provides 13,823 expert spans over 510 contracts. Sufficiency differs by category. The head-10 categories each appear in at least 176 of the 408 training contracts. The rarest, Source Code Escrow, appears in only 12. A simple binomial argument shows why we gate only on head-10. If a category appears in n test contracts, the standard error of an estimated recall p is:"),
+    EQ("SE(p) = √( p(1 − p) / n )"),
+    P(`With p = 0.7 and n = 20 test contracts, SE ≈ 0.10, so a 95% interval is about ±0.20, too wide to support a pass/fail decision. With n = 100 it is about ±0.09. Every head-10 category has at least 20 test contracts, and the gated metric pools all 1,490 head-10 gold spans, which is why Equation ${"(3.1)"} supports gating on head-10 while reporting the other 31 categories descriptively.`),
+    H3("Model capability"),
+    P("Extractive QA models fine-tuned on CUAD were published by its authors with a test AUPR of 42.6 for RoBERTa-base across all 41 categories [1], so the approach is known to work. Our risk was in matching or exceeding it with a model trained only on our 367-contract training split."),
+    H3("Hardware, software and computational limits"),
+    P("The development machine is an Intel Core i5-1335U laptop (12 logical cores, 15.7 GB RAM, no CUDA GPU). We measured encoder inference at about 0.5 s per 512-token window, which would take roughly 38 hours for the test split (D-015), and a single 0.5B-parameter decoder generation took 167 s (D-020). Training is therefore GPU-only, run on free NVIDIA T4 GPUs (16 GB) on Kaggle and Colab. A 7B decoder in fp16 needs about 14.5 GB and does not fit on a T4 beside the encoder and the verifier, so it is loaded in 4-bit NF4."),
+    H3("Inference latency requirements"),
+    P("Contract review is a batch task, not an interactive one. A reviewer can wait minutes for a full contract. On a T4 our locator processed the 41 validation contracts in 7.2 minutes, about 10.5 s per contract for all 41 categories, which is acceptable. On the development CPU the same work would take minutes per contract, acceptable only for occasional use."),
+    H2("3.2 Economic Feasibility"),
+    ...TBL("Cost estimate", ["Cost item", "Estimate", "Notes"], [
+      ["Development effort", "3 students over one semester", "Course project; no salary cost"],
+      ["Data acquisition", "₹0", "CUAD is free under CC BY 4.0; attribution required"],
+      ["Compute (training and evaluation)", "₹0 cash; at least 8.8 T4-hours", "Kaggle and Colab free T4 tiers: two DeBERTa trainings at 4.4 h each, plus RoBERTa inference and Track B attempts (not timed)"],
+      ["Compute if rented", "GPU-hours × hourly rate", "Equivalent cloud cost scales linearly; one DeBERTa training is 4.4 T4-hours"],
+      ["Software", "₹0", "All open source (Python, PyTorch, Transformers, scikit-learn, Optuna, MLflow)"],
+      ["Maintenance", "A few GPU-hours per retraining", "Retraining is triggered by drift criteria (Section 13.6), not on a fixed schedule"],
+    ], [1.4, 1.4, 2.4]),
+    P("The project is economically feasible at zero cash cost. The binding constraint is GPU time on free tiers (session limits and disconnects), which shaped engineering choices such as resumable caches and checkpointing (Section 15.3)."),
+    H2("3.3 Operational Feasibility"),
+    P("The system runs as a command-line tool on one machine, with configuration in YAML and outputs as JSON. It can be operated by a technically literate user following the README. Maintenance is supported by 154 automated tests, a decision log and pinned dependencies. Monitoring is designed but not implemented (Chapter 13). The main operational dependency is a GPU for reasonable speed; CPU-only operation works but is slow."),
+    H2("3.4 Ethical Feasibility"),
+    P("The contracts are public SEC filings, so privacy risk is low but not zero: they name companies and sometimes individual signatories (Chapter 7). The main ethical risk is harm through over-reliance: a lawyer trusting a wrong summary. We mitigate it with citations, verification, abstention, a mandatory “not legal advice” notice, and a policy test that fails the build if documentation claims errors are “eliminated”. Fairness in the demographic sense does not apply, because the predictions concern clauses, not people. We do examine whether performance differs across contract types (Section 7.5)."),
+    H2("3.5 Requirements Engineering"),
+    ...TBL("Requirements specification", ["ID", "Type", "Requirement", "Verified by"], [
+      ["FR-1", "Functional", "Return candidate spans with character offsets into the original text", "Property tests; all 13,823 gold spans round-trip exactly"],
+      ["FR-2", "Functional", "Every summary sentence cites its source span", "Schema validators; citation-gate tests"],
+      ["FR-3", "Functional", "Explicit abstention state, distinct from found and absent", "Schema and reviewer tests"],
+      ["FR-4", "Functional", "NLI entailment score and unsupported flag per sentence", "`eval_verifier.py` (D-021)"],
+      ["FR-6", "Functional", "Fixed output schema", "Pydantic schema tests"],
+      ["NFR-1", "Non-functional", "P@80R ≥ 0.40 on head-10, with margin over the strongest baseline", "CUAD protocol, bootstrap CIs"],
+      ["NFR-3", "Non-functional", "100% citation coverage of emitted sentences", "Measured per run"],
+      ["NFR-4", "Non-functional", "Verifier routing recall ≥ 0.80", "Labelled synthetic set (441 items)"],
+      ["NFR-7", "Non-functional", "Reproducible from pinned configuration", "MLflow lineage tags; hardware document"],
+      ["NFR-8", "Data", "Official split unmodified; hashes committed", "Archive SHA-256; manifest tests"],
+      ["DR-1", "Data", "No train–test leakage above Jaccard 0.8", "`near_duplicates.json`"],
+      ["ETH-2", "Ethical", "Self-hostable; no third-party inference API", "`test_policy.py`"],
+      ["ETH-4", "Ethical", "No uncited claim reaches the user", "Citation gate"],
+      ["ETH-6", "Ethical", "Residual error is published, never claimed to be eliminated", "Prohibited-claims scan in `test_policy.py`"],
+      ["FR-9", "Ethical", "“Not legal advice” notice on every response", "Planned for the demo (Phase 7)"],
+    ], [0.6, 0.9, 2.6, 1.8], { size: 18 }),
+    H3("Acceptance criteria"),
+    ...UL(["AC-1: NFR-1 met on the official test split, with the 95% CI reported.",
+      "AC-2: All 41 categories reported with AUPR, P@80R and span F1.",
+      "AC-3: Citation coverage of emitted sentences = 100% in every pipeline run.",
+      "AC-4: Verifier detection ≥ 0.80 on its labelled validation set, false-positive rate reported.",
+      "AC-5: Every reported number traceable to an MLflow run ID and git commit.",
+      "AC-6: The full test suite passes on a clean checkout (excluding tests that need optional GPU packages)."]),
+    H2("3.6 Feasibility Decision"),
+    ...TBL("Four-dimensional feasibility matrix", ["Dimension", "Assessment", "Rating", "Condition"], [
+      ["Technical", "Data and method proven by CUAD; training needs GPU", "Feasible with conditions", "Free T4 access; 4-bit decoder"],
+      ["Economic", "Zero cash cost; limited free GPU hours", "Feasible", "Keep GPU jobs resumable"],
+      ["Operational", "CLI prototype; documented; tested", "Feasible", "Monitoring to be built before any real use"],
+      ["Ethical", "Public data; risk of over-reliance", "Feasible with conditions", "Citations, verification, abstention, no-advice notice"],
+    ], [1, 2, 1.1, 1.8]),
+    P("**Decision: CONDITIONAL GO.** The project was approved to proceed on the conditions that (1) all GPU work is designed to survive free-tier disconnects, (2) the system never presents an uncited or unverified claim, and (3) it is described as a research prototype that is not to be used for legal advice. All three conditions were met during the project."),
+  ];
+}
+
+function ch4() {
+  return [
+    H1("Stakeholder Identification and Management"),
+    H2("4.1 Stakeholder Identification"),
+    P("We identified the people and organisations who own, use, build, supply data for or are affected by LegalSum."),
+    H2("4.2 Stakeholder Classification"),
+    ...TBL("Stakeholder register", ["Stakeholder", "Class", "Role in the project"], [
+      ["Contract reviewers (lawyers, paralegals)", "Primary", "Intended users; judge whether outputs save time and can be trusted"],
+      ["Project owner / faculty mentor", "Primary", "Sets objectives and gates; approves decisions such as the abstention threshold (D-022)"],
+      ["Student developers (the group)", "Primary", "Build, evaluate and document the system"],
+      ["Examiners", "Secondary", "Assess the report and viva against the course format"],
+      ["Clients of law firms", "Secondary / affected community", "Bear the consequences of review errors"],
+      ["The Atticus Project", "Data owner", "Licensor of CUAD (CC BY 4.0); requires attribution"],
+      ["Contracting companies and signatories", "Data subjects", "Named in the public filings"],
+      ["Bar councils, data-protection authorities", "Regulators", "Rules on unauthorised practice of law and personal data"],
+      ["Model authors (Microsoft, Meta/FAIR, Mistral AI)", "Secondary", "Licensors of pretrained weights"],
+      ["Adversarial drafters", "Adversarial", "Could draft clauses to evade detection (for example unusual wording of a non-compete)"],
+    ], [1.9, 1.2, 2.6]),
+    H2("4.3 Stakeholder Interest and Influence Analysis"),
+    P(`${nextFig()} places each stakeholder on an influence–interest grid. The mentor and examiners have high influence and are managed closely. Lawyers have the highest interest but, in a course project, moderate influence; we kept them informed through the design choice of citations and abstention. Regulators have high potential influence and low day-to-day interest, so we keep them satisfied by staying clearly outside legal advice.`),
+    ...FIGURE(FIG + "fig_stakeholders.png", "Stakeholder influence–interest matrix", 5.2),
+    ...TBL("Stakeholder interests, influence and expectations", ["Stakeholder", "Interest", "Influence", "Expectation"], [
+      ["Contract reviewers", "Save reading time; avoid missed clauses", "Medium", "High recall; exact citations; honest abstention"],
+      ["Faculty mentor", "Sound method, complete life cycle", "High", "Measured results; transparent limitations"],
+      ["Clients", "Correct review", "Low", "No silent errors"],
+      ["The Atticus Project", "Correct, attributed use of CUAD", "Medium", "Attribution in all derived data"],
+      ["Regulators", "No unauthorised legal advice; lawful data use", "High (potential)", "Clear disclaimers; human in the loop"],
+      ["Adversarial drafters", "Evade detection", "Low", "Not served; adversarial evaluation planned"],
+    ], [1.3, 1.7, 0.9, 1.9]),
+    H2("4.4 Stakeholder Conflict Analysis"),
+    ...TBL("Stakeholder conflicts and resolutions", ["Conflict", "Between", "How it appears in LegalSum", "Resolution"], [
+      ["Accuracy vs interpretability", "Reviewers vs developers", "A generative model (Track A) is more flexible but its quotes may be invented; extractive QA is less flexible but exact", "Track B selected: exact spans, decoder only summarises given evidence"],
+      ["Data collection vs privacy", "Developers vs data subjects", "More contracts would help rare categories, but private contracts carry confidential data", "Use only public SEC filings; no new collection"],
+      ["Speed vs compliance", "Developers vs regulators / mentor", "Shipping a demo quickly vs disclaimers, attribution and audit trail", "Policy tests make compliance part of the build"],
+      ["Performance vs fairness", "Reviewers vs affected clients", "Gating on head-10 can hide weak rare categories and weak contract types", "Report all 41 categories and per-contract-type results"],
+      ["Recall vs workload", "Reviewers vs clients", "Lower thresholds find more clauses but flood reviewers with false positives", "Operating point set on validation and approved by the project owner (D-022)"],
+    ], [1.1, 1.1, 2.1, 1.9], { size: 18 }),
+    H2("4.5 Stakeholder Management Strategy"),
+    ...UL(["**Mentor:** decisions that change scope or thresholds are written up with evidence and approved before implementation (for example D-015, D-022).",
+      "**Reviewers:** outputs show citations, verifier flags and abstention reasons, so a reviewer can disagree with the system quickly.",
+      "**Data owner:** attribution in the README, data card and every derived artefact; derived data inherits CC BY 4.0.",
+      "**Regulators:** “not legal advice” notice; no hosted APIs; human review required for every output.",
+      "**Communication:** the decision log as the single source of truth for every stakeholder; results tables regenerated from MLflow, never edited by hand."]),
+  ];
+}
+
+module.exports = { cover, prelims, ch1, ch2, ch3, ch4 };
